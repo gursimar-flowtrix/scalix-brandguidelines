@@ -819,7 +819,6 @@ document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=
 
 /* Resources */
 const svgOf=c=>`<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none"><path d="${SYM}" fill="${c}"/></svg>`;
-const FIG='https://www.figma.com/design/4LSu6sLSZfCseKdMBuMUh8/Flowtrix-%3C%3E-Scalix-AI?node-id=10970-15056';
 const PAY={
  lockup:[`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="38" viewBox="0 0 190 38" fill="none"><path d="${SYM}" fill="#FF4B14"/><text x="46" y="30" font-family="Spline Sans, sans-serif" font-weight="500" font-size="32" letter-spacing="-1.36" fill="#141110">Scalix<tspan fill-opacity=".64">AI</tspan></text></svg>`,'Primary logo SVG'],
  sym:[svgOf('#FF4B14'),'Symbol SVG'],symw:[svgOf('#F7F4EA'),'Snow symbol SVG'],
@@ -832,7 +831,6 @@ const RES=[
  ['css',`<span style="width:100%;height:100%;background:conic-gradient(#B5340F 0 30%,#141110 0 50%,#3B3431 0 62%,#F7F4EA 0 80%,#DED8C6 0 92%,#FF6A3D 0)"></span>`,'Colour palette','6 colours · CSS'],
  ['https://fonts.google.com/specimen/Public+Sans','<i class="ri-font-size" style="font-size:20px"></i>','Public Sans','Google Fonts'],
  ['https://fonts.google.com/specimen/Spline+Sans','<i class="ri-font-size" style="font-size:20px"></i>','Spline Sans · wordmark only','Google Fonts'],
- [FIG,'<i class="ri-image-2-line" style="font-size:20px"></i>','Flower and haze shader','Figma'],
  ['md','<i class="ri-file-text-line" style="font-size:20px"></i>','Brand file for AI','Markdown · copy']];
 document.getElementById('rlist').innerHTML=RES.map(([k,ic,n,m])=>{const ext=k.startsWith('http');return`<li>${ext?`<a class="it" href="${k}">`:`<button class="it" data-copy="${k}">`}<span class="ic">${ic}</span><span class="nm">${n}</span><span class="mt">${m}</span><span class="ar"><i class="${ext?'ri-arrow-right-up-line':'ri-download-2-line'}"></i></span>${ext?'</a>':'</button>'}</li>`}).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const [t,l]=PAY[b.dataset.copy];copy(t,l)}});
