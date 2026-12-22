@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalix AI brand guidelines</title>
+<meta name="claude:search" content="Brand guidelines website for Scalix AI with a light sidebar of numbered chapters: introduction, logo, colour, typography, layout, photography, applications and resources. The introduction is a full-bleed cover with a live hazy flower that sharpens under the pointer; chapters open with a large title band and show logo panels, a bento colour palette, a type specimen, layout grids and mock-ups. Similar to a brand book or brand portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fustat:wght@700&text=ScalixAI&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,400&family=Spline+Sans:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F4F2;--side:#F8F8F6;--panel:#EAEAE7;--panel2:#E2E2DF;--line:#E0E0DC;--ink:#111111;--mute:#5C5C5C;--faint:#9A9A96;--ember:#E2471F;--deep:#B5340F;--aqua:#85CED1;--violet:#8B53FE;--sand:#D9D2C0;--stone:#5E5650;--paper:#FDFEF8;--k:#141110}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:500}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+[class^="ri-"],[class*=" ri-"]{line-height:1;font-style:normal}
+.wm{font-family:"Spline Sans","Public Sans",sans-serif;font-weight:500;letter-spacing:-.042em;line-height:1;white-space:nowrap}
+.wm i{font-style:normal;opacity:.64}
+.lk{display:inline-flex;align-items:center;gap:.21em;line-height:1}
+.lk svg{width:1.19em;height:1.19em;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Hover motion */
+:root{--arrive:cubic-bezier(0,.01,.38,.95);--glide:cubic-bezier(.77,0,.175,1)}
+.roll{position:relative;display:inline-block;flex:none;width:1em;height:1em;overflow:hidden;vertical-align:middle;--dx:1;--dy:0}
+.roll>i{position:absolute;inset:0;display:grid;place-items:center;transition:transform .36s var(--arrive)}
+.roll>i+i{transform:translate(calc(var(--dx)*-100%),calc(var(--dy)*-100%))}
+@media(hover:hover){
+ :is(a,button):hover .roll>i{transform:translate(calc(var(--dx)*100%),calc(var(--dy)*100%))}
+ :is(a,button):hover .roll>i+i{transform:none}
+}
+:is(a,button):focus-visible .roll>i{transform:translate(calc(var(--dx)*100%),calc(var(--dy)*100%))}
+:is(a,button):focus-visible .roll>i+i{transform:none}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 0 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px}
+.sb-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.sb-brand svg{width:30px;height:30px}
+.sb-brand b{display:block;font-weight:500;font-size:15px;line-height:1.2}
+.sb-brand small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+.sb-search{display:flex;align-items:center;gap:10px;margin:22px 12px 14px;padding:7px 8px;border-radius:8px;color:var(--mute)}
+.sb-search:focus-within{background:var(--panel)}
+.sb-search i{flex:none}
+.sb-search input{all:unset;font-size:15px;width:100%;color:var(--ink)}
+.sb-search input::placeholder{color:var(--mute)}
+.nav{list-style:none;margin:0;padding:0 8px}
+.nav>li>a{display:flex;align-items:baseline;gap:12px;padding:6px 12px;text-decoration:none;font-size:15px;color:#3a3a3a;border-radius:7px;min-height:36px;align-items:center}
+.nav>li>a span{font-size:12px;color:var(--faint);width:14px;font-variant-numeric:tabular-nums}
+.nav>li>a:hover{color:var(--ink)}
+.nav>li.on>a{color:var(--ink);font-weight:600}
+.sub{list-style:none;margin:0 0 6px;padding:0 0 0 38px;display:none}
+.nav>li.on .sub{display:block}
+.sub button{all:unset;cursor:pointer;display:block;font-size:14px;color:var(--faint);padding:5px 0;min-height:20px}
+.sub button:hover,.sub button.on{color:var(--ink)}
+.sub button.on{font-weight:500}
+.nav li.hide{display:none}
+.nohit{font-size:13px;color:var(--mute);padding:4px 20px}
+.sb-foot{margin-top:auto;padding:18px 20px 0;font-size:13px;color:var(--mute)}
+.mtop{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;inset:0 auto 0 0;width:min(280px,86vw);z-index:30;translate:-105% 0;transition:translate .25s}
+ .side.open{translate:0 0;box-shadow:0 0 0 100vmax rgb(0 0 0/.25)}
+ .mtop{display:flex;position:sticky;top:0;z-index:20;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--side);border-bottom:1px solid var(--line)}
+ .mtop button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;min-height:40px;font-size:15px}
+}
+</style>
+<div class="app">
+<aside class="side" id="side">
+  <div class="sb-top">
+    <a class="sb-brand" href="#introduction"><svg viewBox="0 0 38 38" aria-hidden="true"><use href="#sym"/></svg><span><b>Scalix AI</b><small>Brand guidelines</small></span></a>
+  </div>
+  <label class="sb-search"><i class="ri-search-line" aria-hidden="true" style="font-size:16px"></i><input id="q" type="search" placeholder="Search" aria-label="Search the guide" autocomplete="off"></label>
+  <ul class="nav" id="nav"></ul>
+  <p class="nohit" id="nohit" hidden>No chapter mentions that.</p>
+  <div class="sb-foot">Updated Dec 21, 2026</div>
+</aside>
+
+<div>
+<div class="mtop"><a class="sb-brand" href="#introduction"><svg viewBox="0 0 38 38" aria-hidden="true"><use href="#sym"/></svg><span><b>Scalix AI</b><small>Brand guidelines</small></span></a><button id="menu" aria-controls="side" aria-expanded="false"><i class="ri-menu-line" aria-hidden="true"></i> Chapters</button></div>
+<main id="main">
+
+<style>
+.page{display:none}
+.page.on{display:block}
+.band{position:relative;height:clamp(300px,52vh,460px);overflow:hidden;display:flex;align-items:flex-end;padding:0 24px 0;background:var(--paper)}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band h1{position:relative;font-size:clamp(76px,11vw,156px);line-height:.86;letter-spacing:-.06em;font-weight:500;margin:0 0 .2em;white-space:nowrap}
+#p-logo{scroll-margin-top:0}
+.body{padding:0 40px 160px}
+@media(max-width:700px){.body{padding:0 18px 120px}.band{padding:0 16px}}
+.sec{padding-top:110px}
+.sec+.sec{margin-top:110px;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-bottom:72px}
+.sh h2{font-size:28px;line-height:1.15;letter-spacing:-.03em;font-weight:500}
+.sh p{font-size:17px;line-height:1.42;color:var(--mute);max-width:60ch}
+@media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr);margin-bottom:40px}}
+.rv{transition:opacity .7s,color .7s}
+.rv.pre{opacity:.35}
+.label{font-size:13px;color:var(--mute)}
+.stmt{font-size:clamp(24px,2.6vw,34px);line-height:1.25;letter-spacing:-.03em;max-width:30ch;margin-top:10px}
+.pn{position:relative;background:var(--panel);border-radius:14px;overflow:hidden}
+.pn .cap{position:absolute;left:20px;bottom:16px;font-size:13px;color:#3d3d3d;z-index:3}
+.pn.dark .cap{color:#cfcac0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:8px}
+.tabs{position:absolute;left:12px;top:12px;display:flex;gap:2px;z-index:3}
+.tabs button{all:unset;cursor:pointer;font-size:13px;padding:4px 9px;border-radius:7px;color:#555}
+.tabs button[aria-pressed=true]{background:rgb(0 0 0/.08);color:var(--ink)}
+.pn.dark .tabs button{color:#bdb8ae}.pn.dark .tabs button[aria-pressed=true]{background:rgb(255 255 255/.14);color:#fff}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pager a{display:grid;gap:34px;padding:36px 40px 30px;text-decoration:none;background:var(--panel);min-height:150px}
+.pager a+a,.pager span+a{background:var(--panel2)}
+.pager a>span{font-size:20px}
+.pager a b{font-size:24px;font-weight:500;letter-spacing:-.03em}
+.pager a b small{font-size:14px;color:var(--mute);font-weight:400;margin-right:10px;letter-spacing:0}
+.pager a{transition:filter .3s}
+.pager a:hover{filter:brightness(.95)}
+.pager>span{background:var(--panel)}
+@media(max-width:700px){.pager a{padding:28px 18px 24px}.pager a b{font-size:20px}}
+.toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;background:#111;color:#fff;font-size:14px;padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.on{opacity:1}
+</style>
+
+<!-- 01 INTRODUCTION -->
+<style>
+.cover{position:relative;height:100vh;min-height:560px;background:#FDFEF8;overflow:hidden;isolation:isolate;cursor:crosshair}
+@media(max-width:900px){.cover{height:calc(100svh - 61px)}}
+.cover canvas,.cover .fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover .fb{object-fit:cover}
+.cv-logo{position:absolute;left:clamp(18px,4vw,60px);top:clamp(18px,4vw,34px);z-index:2;font-size:clamp(22px,2.4vw,32px);color:#000}
+.cv-meta{position:absolute;right:clamp(18px,4vw,64px);top:clamp(22px,4.4vw,41px);display:flex;gap:24px;font-size:14px;color:rgb(15 15 15/.64);z-index:2}
+.cv-title{position:absolute;left:clamp(18px,4vw,60px);bottom:clamp(24px,5vw,56px);font-weight:600;font-size:clamp(56px,7.2vw,104px);line-height:1;letter-spacing:-.05em;margin:0;z-index:2;pointer-events:none;color:#000}
+@media(max-width:640px){.cv-meta span:first-child{display:none}}
+.cv-hint{position:absolute;left:50%;top:clamp(26px,4.4vw,43px);translate:-50% 0;font-size:13px;color:rgb(15 15 15/.42);z-index:2;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+@media(max-width:900px){.cv-hint{display:none}}
+</style>
+<article class="page" id="p-introduction" data-title="Introduction">
+  <div class="cover" id="cover">
+    <img class="fb" src="haze.jpg" alt="A coral flower held in a pale haze of dots" id="coverFb">
+    <canvas id="bloom" aria-hidden="true"></canvas>
+    <div class="cv-logo lk"><svg viewBox="0 0 38 38" aria-hidden="true"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div>
+    <div class="cv-meta"><span>Version 1.0</span><span>December 2026</span></div>
+    <span class="cv-hint" id="cvHint">Move across the flower to bring it into focus</span>
+    <h1 class="cv-title">Brand<br>Guidelines</h1>
+  </div>
+  <div class="body">
+    <section class="sec" id="in-over" data-sub="Overview">
+      <span class="label">Overview</span>
+      <p class="stmt rv" style="max-width:34ch">Scalix AI runs Google Ads, LinkedIn Ads and MCP for B2B teams. This guide is an introduction to who we are, what we stand for, and how the brand shows up everywhere.</p>
+    </section>
+    <section class="sec" id="in-who" data-sub="Who we are">
+      <div class="sh rv" style="margin-bottom:0"><h2>Who we are</h2><p>Scalix was started by a senior growth manager who spent nine years inside Google. We work inside our clients’ ad accounts every day, not once a month, and we measure every campaign against pipeline, CAC and closed revenue instead of clicks. We take on a few clients at a time so that the senior people stay on the work.</p></div>
+    </section>
+    <section class="sec" id="in-stand" data-sub="What we stand for">
+      <div class="ol"><div class="sh rv" style="grid-column:1/-1;margin-bottom:0"><h2>What we stand for</h2><p>Three beliefs sit behind the work and every decision in this guide.</p></div>
+        <ol>
+          <li><span>01</span><div><b>Pipeline, not impressions</b><p>Reach and clicks are inputs. What counts is the pipeline and revenue an account produces, so that is what we report.</p></div></li>
+          <li><span>02</span><div><b>Every click accounted for</b><p>Spend should be traceable from the first impression to the closed deal. If we can’t explain where money went, we don’t spend it.</p></div></li>
+          <li><span>03</span><div><b>Senior hands only</b><p>No junior media buyers. The people who plan the account are the people who run it, every day.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="sec" id="in-guide" data-sub="About this guide">
+      <div class="sh rv" style="margin-bottom:0"><h2>About this guide</h2><p>This guide sets out the logo, colour, type, layout, imagery and applications for Scalix AI. Use it for anything that carries the name, from a slide to a stage screen. It is version 1.0, from December 2026, and it will grow as the brand does; the master files live in Figma.</p></div>
+    </section>
+    <section class="sec" id="in-contact" data-sub="Contact">
+      <div class="sh rv" style="margin-bottom:0"><h2>Contact</h2><p>Questions about the brand, or making something this guide doesn’t cover? Talk to the Scalix team before it goes out. The guide was prepared with Flowtrix, who look after the design files.</p></div>
+    </section>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+<!-- 02 LOGO -->
+<style>
+.lband{background:#F9F9F9;color:#141414;cursor:crosshair}
+.lband canvas,.lband .fb{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.lband .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(0 0 0/.38) -48.16%,rgb(0 0 0/.08) 29.52%,rgb(0 0 0/0) 85.35%)}
+.lband h1{letter-spacing:-.04em;pointer-events:none}
+.cons{height:clamp(260px,38vw,520px);display:grid;place-items:center}
+.cons .lk{position:relative;font-size:clamp(48px,9vw,132px)}
+.cons .lk>*{position:relative}
+.cons .lk::before,.cons .lk::after{content:"";position:absolute;left:-100vw;right:-100vw;border-top:1px dashed #c4c4c0}
+.cons .lk::before{top:-.095em}.cons .lk::after{bottom:-.095em}
+.cons .lk>svg::before{content:none}
+.cons .v{position:absolute;top:-100vh;bottom:-100vh;border-left:1px dashed #c4c4c0}
+.logos .pn{display:grid;place-items:center}
+.logos .big{height:clamp(260px,36vw,500px)}
+.logos .big .lk{font-size:clamp(42px,7vw,104px)}
+.logos .sm{height:clamp(220px,22vw,300px)}
+.logos .sm .lk{font-size:clamp(34px,4vw,60px)}
+.pn[data-mode=black]{--symc:#111;color:#111}
+.pn[data-mode=white]{background:#1d1a18;--symc:#FDFEF8;color:#FDFEF8}
+.pn[data-mode=color]{--symc:#FF4B14;color:#111}
+.cs-pn{display:grid;place-items:center}
+.csbox{position:relative;padding:var(--x);outline:1px dashed #E88AA0;font-size:var(--f)}
+.csbox{display:flex}
+.csbox .lk{font-size:1em}
+.csbox>.lk>svg{margin:-.099em 0}
+.csbox>svg{margin:-.083em -.026em -.083em -.005em}
+.csbox>.wm{text-box:trim-both cap alphabetic}
+.csbox .cm{position:absolute;width:var(--x);height:var(--x);display:grid;place-items:center;background:rgb(232 138 160/.12);outline:1px solid rgb(232 138 160/.45)}
+.csbox .cm svg{width:62%;height:62%;--symc:#c9c9c5}
+.csbox .cm:nth-of-type(1){left:0;top:0}.csbox .cm:nth-of-type(2){right:0;top:0}.csbox .cm:nth-of-type(3){left:0;bottom:0}.csbox .cm:nth-of-type(4){right:0;bottom:0}
+.lcol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.lcol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lcol>div{position:relative;aspect-ratio:16/9.4;border-radius:10px;display:grid;place-items:center;font-size:clamp(20px,2.4vw,34px);border:1px solid rgb(0 0 0/.06)}
+.lcol .wm i{opacity:1;color:var(--aic)}
+.lcol small{position:absolute;left:16px;bottom:12px;font-size:13px;line-height:1.35;opacity:.8}
+.lcol small b{font-weight:600}
+</style>
+<article class="page" id="p-logo" data-title="Logo">
+  <header class="band lband" data-banner="logo"><img class="fb" src="banner-logo.jpg" alt=""><canvas aria-hidden="true"></canvas><div class="shade"></div><h1>Logo</h1></header>
+  <div class="body">
+    <section class="sec" id="logo-construction" data-sub="Construction">
+      <div class="sh rv"><h2>Construction</h2><p>The ribbon symbol and the wordmark are drawn to share one height: the symbol spans from the top of the “l” to the baseline, so the pair locks together at every size. Use the files provided; never redraw or retype either part.</p></div>
+      <div class="pn cons"><div class="lk" id="consLk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div></div>
+    </section>
+    <section class="sec" id="logo-logos" data-sub="Logos">
+      <div class="sh rv"><h2>Logos</h2><p>The primary logo pairs the symbol with the name: use it first, wherever there is room. The wordmark alone suits wide, quiet places like a footer or an invoice. The symbol stands on its own only where the name is already clear, like an avatar or a favicon.</p></div>
+      <div class="logos stack">
+        <div class="pn big" data-mode="color"><div class="tabs"></div><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><span class="cap">Primary logo</span></div>
+        <div class="g2">
+          <div class="pn sm" data-mode="color"><div class="tabs"></div><span class="wm" style="font-size:clamp(34px,4.4vw,64px)">Scalix<i>AI</i></span><span class="cap">Wordmark</span></div>
+          <div class="pn sm" data-mode="color"><div class="tabs"></div><svg viewBox="0 0 38 38" style="width:clamp(60px,7vw,104px);height:auto"><use href="#sym"/></svg><span class="cap">Symbol</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="logo-clear" data-sub="Clearspace">
+      <div class="sh rv"><h2>Clearspace</h2><p>Give the logo room to breathe. Keep a clear area of half the symbol’s height on every side, and never let type, photographs or other marks cross into it.</p></div>
+      <div class="stack">
+        <div class="pn cs-pn" style="height:clamp(280px,36vw,500px)"><div class="csbox" style="--f:clamp(40px,6.4vw,92px);--x:.6em"><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><div class="lk" style="--symc:#111"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div></div><span class="cap">Primary logo</span></div>
+        <div class="g2">
+          <div class="pn cs-pn" style="height:290px"><div class="csbox" style="--f:clamp(60px,7vw,96px);--x:.5em"><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><svg viewBox="0 0 38 38" style="width:1em;height:1em;display:block;--symc:#111"><use href="#sym"/></svg></div><span class="cap">Symbol</span></div>
+          <div class="pn cs-pn" style="height:290px"><div class="csbox" style="--f:clamp(32px,3.6vw,52px);--x:.6em"><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><b class="cm"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></b><span class="wm" style="display:block">Scalix<i>AI</i></span></div><span class="cap">Wordmark</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="logo-colors" data-sub="Logo colors">
+      <div class="sh rv"><h2>Logo colors</h2><p>The symbol and “AI” are orange, #FF4B14, on Snow, Mist, Night and Slate; “Scalix” is Night on the light grounds and Snow on the dark ones. On Rust and Mint the whole logo goes one colour: Snow on Rust, Night on Mint.</p></div>
+      <div class="lcol" id="lcol"></div>
+    </section>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+<!-- 03 COLOUR -->
+<style>
+.bento{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:8px;height:clamp(520px,48vw,640px)}
+@media(max-width:760px){.bento{grid-template-columns:minmax(0,1fr);height:auto}.bento .col{display:grid!important;grid-template-columns:1fr 1fr}.bento .lead{height:300px}.bento .sw:last-child:nth-child(odd){grid-column:1/-1}}
+.bento .col{display:flex;flex-direction:column;gap:8px}
+.sw{all:unset;cursor:pointer;position:relative;flex:1;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:110px;border:1px solid rgb(0 0 0/.05);transition:transform .2s}
+.sw:hover{transform:translateY(-2px)}
+.sw:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw b{font-size:15px;font-weight:600}
+.sw small{display:block;font-size:13px;line-height:1.45;opacity:.85;font-variant-numeric:tabular-nums}
+.sw .val{display:flex;justify-content:space-between;gap:10px}
+.sw .cp{opacity:0;transition:opacity .2s}
+.sw:hover .val,.sw:focus-visible .val{opacity:1}
+.sw:hover .cp,.sw:focus-visible .cp{opacity:.8}
+.fmtbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.fsw{position:relative;display:inline-flex;padding:3px;border-radius:99px;background:#ECECEA}
+.fsw .pill{position:absolute;left:0;top:3px;height:calc(100% - 6px);border-radius:99px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.08);transition:transform .5s var(--glide),width .5s var(--glide)}
+.fsw button{all:unset;transition:color .32s var(--arrive);cursor:pointer;position:relative;padding:4px 12px;border-radius:99px;font-size:13px;line-height:20px;color:var(--mute)}
+.fsw button:hover,.fsw button[aria-pressed=true]{color:var(--ink)}
+.fsw button:focus-visible{outline:2px solid var(--ember)}
+@media(pointer:coarse){.fsw button{padding:10px 16px;font-size:15px}}
+.lead{height:100%}
+.prop{display:flex;gap:8px}
+.prop>div{display:grid;gap:14px}
+.prop .bar{height:clamp(150px,16vw,220px);border-radius:10px;border:1px solid rgb(0 0 0/.05);display:flex;overflow:hidden}
+.prop .bar i{flex:1}
+.prop small{font-size:13px;color:#3d3d3d;display:block}
+.prop b{font-size:28px;font-weight:600;letter-spacing:-.03em;display:block;line-height:1.1}
+@media(max-width:600px){.prop{flex-wrap:wrap}.prop>div{flex-basis:calc(50% - 4px)!important}}
+.circ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 12px}
+@media(max-width:900px){.circ{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.circ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.circ figure{margin:0;display:grid;gap:12px}
+.circ .c{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:4%;border:1px solid rgb(0 0 0/.07)}
+.circ .c svg{width:27%;height:27%}
+.circ figcaption{font-size:13px;color:#3d3d3d;line-height:1.35}
+.circ figcaption span{display:block;color:var(--faint)}
+</style>
+<article class="page" id="p-colour" data-title="Colour">
+  <header class="band lband" data-banner="colour"><img class="fb" src="banner-colour.jpg" alt=""><canvas aria-hidden="true"></canvas><div class="shade"></div><h1>Colour</h1></header>
+  <div class="body">
+    <section class="sec" id="col-pal" data-sub="Palette">
+      <div class="sh rv"><h2>Palette</h2><p>Six colours. Rust is the deep brand colour, used for “AI” on Sand; the logo itself is orange, #FF4B14. Snow and Mist are the light grounds, Night is for dark slides and type, Slate is body text on Sand, and Mint is the one bright accent. Switch between HEX, RGB and CMYK, and click a tile to copy its value.</p></div>
+      <div class="fmtbar"><div class="fsw" id="fsw" role="group" aria-label="Colour format"><span class="pill" aria-hidden="true"></span><button aria-pressed="true" data-f="hex">HEX</button><button aria-pressed="false" data-f="rgb">RGB</button><button aria-pressed="false" data-f="cmyk">CMYK</button></div></div>
+      <div class="bento" id="bento"></div>
+    </section>
+    <section class="sec" id="col-prop" data-sub="Proportion">
+      <div class="sh rv"><h2>Proportion</h2><p>Most of any piece is Snow or Mist, with Night for type and dark slides. Rust is a small field: “AI” on Sand, one figure. Mint is the loudest colour, so use it least: one accent per piece, never as a large ground.</p></div>
+      <div class="prop" id="prop"></div>
+    </section>
+    <section class="sec" id="col-combo" data-sub="Combinations">
+      <div class="sh rv"><h2>Combinations</h2><p>Every pair here is checked for contrast; the ratio under each circle is worked out from the colour values. Rust, Slate and Night read on Snow and Mist. Snow, Mist and Mint read on Night. Rust on Mist and Mint on Slate are for large sizes only. Rust and Mint never sit on each other.</p></div>
+      <div class="circ" id="circ"></div>
+    </section>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+<!-- 04 TYPOGRAPHY -->
+<style>
+.tf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:600px}
+@media(max-width:900px){.tf{grid-template-columns:minmax(0,1fr)}}
+.tf .l{padding:28px 32px 30px;display:flex;flex-direction:column;gap:22px}
+.tf .name{font-size:clamp(72px,9vw,132px);line-height:.92;letter-spacing:-.06em;font-weight:600}
+.tf .set{font-size:clamp(18px,2vw,26px);line-height:1.35;color:#333;word-break:break-all;margin-top:auto}
+.tf .cls{border-top:1px solid #d6d6d2;padding-top:18px;font-size:15px}
+.tf .cls small{display:block;font-size:13px;color:var(--mute)}
+.tf .r{display:flex}
+@media(max-width:900px){.tf .r{height:300px}}
+.tf .r div{flex:1 1 0;transition:flex-grow .7s var(--glide);position:relative;overflow:hidden;background:var(--panel2);border-left:1px solid #d6d6d2}
+.tf .r div:nth-child(2){background:#dcdcd8}.tf .r div:nth-child(3){background:#d5d5d1}
+.tf .r small{position:absolute;left:12px;top:10px;font-size:13px;color:#3d3d3d}
+.tf .r b{position:absolute;left:-2%;bottom:-.24em;font-size:clamp(180px,22.5vw,360px);line-height:1;letter-spacing:-.05em;color:#111}
+@media(hover:hover){.tf .r div:hover{flex-grow:1.7}}
+.tf .l{position:relative}
+.tfl{position:absolute;inset:0;overflow:hidden;border-radius:14px 0 0 14px}
+.tfl:focus-visible{outline-offset:-3px}
+.tfl span{position:absolute;display:flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:500;white-space:nowrap;background:rgb(17 17 17/.08);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);opacity:0;transition:opacity .24s var(--arrive);pointer-events:none}
+.tfl .tip{left:0;top:0}
+.tfl .fix{right:12px;bottom:12px}
+@media(hover:hover){.tfl:hover .tip.at{opacity:1}}
+.tfl:focus-visible .fix{opacity:1}
+@media(hover:none){.tfl .tip{display:none}.tfl .fix{opacity:1}}
+.try .bar{display:flex;gap:10px;align-items:center;padding:14px 14px 0;flex-wrap:wrap}
+.slide{flex:1;min-width:200px;position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 14px;border-radius:12px;overflow:hidden;background:rgb(17 17 17/.05);font-size:13px;transition:box-shadow .2s var(--arrive);--p:0}
+.slide .fill{position:absolute;inset:0 auto 0 0;width:calc(24px + (100% - 24px)*var(--p));border-radius:12px;background:rgb(17 17 17/.08);transition:width .15s var(--arrive)}
+.slide .fill::after{content:"";position:absolute;right:10px;top:50%;translate:0 -50%;width:3px;height:45%;border-radius:9px;background:rgb(17 17 17/.45);transition:background-color .2s,height .2s var(--arrive)}
+.slide:hover .fill::after,.slide:active .fill::after{background:var(--ink)}
+.slide:active .fill::after{height:60%}
+.slide:active,.slide:focus-within{box-shadow:0 0 0 2px rgb(17 17 17/.14)}
+.slide .n,.slide #tsv{position:relative;pointer-events:none;font-variant-numeric:tabular-nums}
+.slide .n{transition:transform .15s var(--arrive)}
+.slide.lo .n{transform:translateX(16px)}
+.slide #tsv{color:var(--mute)}
+.slide input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.try .txt{transition:font-size .3s var(--arrive),font-weight .3s,letter-spacing .3s;padding:36px 32px 48px;font-size:96px;line-height:1.02;letter-spacing:-.045em;outline:none;min-height:300px;word-break:break-word}
+.hier .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.hier .row:last-child{border-bottom:1px solid var(--line)}
+.hier small{font-size:13px;color:var(--mute);line-height:1.5}
+.hier small b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+@media(max-width:640px){.hier .row{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<article class="page" id="p-typography" data-title="Typography">
+  <header class="band lband" data-banner="typography"><img class="fb" src="banner-typography.jpg" alt=""><canvas aria-hidden="true"></canvas><div class="shade"></div><h1>Typography</h1></header>
+  <div class="body">
+    <section class="sec" id="ty-face" data-sub="Typeface">
+      <div class="sh rv"><h2>Typeface</h2><p>One family does all the work. Public Sans is plain, open and a little technical, the way a senior operator talks: the verdict first, the numbers next, no hype. It is free on Google Fonts. We use three weights; the wordmark is the only place another face appears, and that is artwork, not type.</p></div>
+      <div class="pn tf">
+        <div class="l"><span class="label">Primary</span><div class="name">Public<br>Sans</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 $ % × →</div><div class="cls"><small>Classification</small>Neo-grotesque</div><a class="tfl" id="tfl" href="https://fonts.google.com/specimen/Public+Sans" target="_blank" rel="noopener" aria-label="Get Public Sans on Google Fonts"><span class="tip" aria-hidden="true">Get it on Google Fonts</span><span class="fix" aria-hidden="true">Google Fonts <i class="ri-arrow-right-up-line"></i></span></a></div>
+        <div class="r"><div><small>Regular</small><b style="font-weight:400">a</b></div><div><small>Medium</small><b style="font-weight:500">a</b></div><div><small>SemiBold</small><b style="font-weight:600">a</b></div></div>
+      </div>
+    </section>
+    <section class="sec" id="ty-try" data-sub="Try it">
+      <div class="sh rv"><h2>Try it</h2><p>Set anything in Public Sans. Change the size and weight to see how it behaves at every scale; the tracking tightens as the type grows, the way our headlines are set.</p></div>
+      <div class="pn try">
+        <div class="bar"><div class="fsw" id="tw" role="group" aria-label="Weight"><span class="pill" aria-hidden="true"></span><button aria-pressed="false" data-w="400">Regular</button><button aria-pressed="false" data-w="500">Medium</button><button aria-pressed="true" data-w="600">SemiBold</button></div><label class="slide" id="dial"><span class="fill" aria-hidden="true"></span><span class="n">Size</span><input type="range" id="tsize" min="20" max="180" value="96" aria-label="Size"><span id="tsv">96</span></label></div>
+        <div class="txt" id="ttxt" contenteditable="true" spellcheck="false" style="font-weight:600">Nine years inside Google. Now in your account.</div>
+      </div>
+    </section>
+    <section class="sec" id="ty-hier" data-sub="Hierarchy">
+      <div class="sh rv"><h2>Hierarchy</h2><p>Big, tight headlines; quiet, generous body. Sentence case everywhere, including buttons. Sizes are for screens at 1440 wide; scale them proportionally for print and slides.</p></div>
+      <div class="hier" id="hier"></div>
+    </section>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+<!-- 05 LAYOUT -->
+<style>
+.fmt{position:relative;overflow:hidden;background:#FDFEF8;color:#111;container-type:inline-size;box-shadow:0 18px 40px -24px rgb(0 0 0/.35)}
+.fmt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fmt .lk{position:absolute;left:var(--m);top:var(--m);z-index:3}
+.fmt .hl{position:absolute;left:var(--m);bottom:var(--m);font-weight:600;letter-spacing:-.05em;line-height:.98;z-index:3}
+.fmt .fsub{position:absolute;right:var(--m);bottom:var(--m);font-size:var(--s,2.2cqw);line-height:1.35;color:#3b3b3b;z-index:3;width:calc((100% - 2*var(--m))/3)}
+/* Grid carousel: four layouts, artwork from Figma 11059:186 */
+.lc{position:relative;--gap:8px}
+.lcw{overflow:hidden;border-radius:14px;touch-action:pan-y}
+.lct{display:flex;gap:var(--gap);transition:transform .5s var(--glide)}
+.lcs{flex:0 0 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:32px}
+.lcs .tx{padding-top:4px;opacity:0;transition:opacity .5s var(--arrive) .2s}
+.lcs.on .tx{opacity:1}
+.lcs h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+.lcs p{font-size:15px;line-height:1.45;color:var(--mute);max-width:24em}
+.lcs p+p{margin-top:1.2em}
+.lcp{aspect-ratio:1200/780;border-radius:14px;background:var(--panel);display:grid;place-items:center}
+.lcd{position:relative;overflow:hidden;container-type:inline-size;background:#FDFFF4;cursor:crosshair}
+.lcd.t{width:45.6%;aspect-ratio:736/920;--u:calc(100cqw/736)}
+.lcd.w{width:78%;aspect-ratio:1920/920;--u:calc(100cqw/1920)}
+.lcd>*{position:absolute}
+.lcd .im{left:0;top:0;width:100%;aspect-ratio:4/5;display:block}
+.lcd.w .im{top:calc(-740*var(--u))}
+.lcd .sy{left:calc(40*var(--u));top:calc(40*var(--u));width:calc(58*var(--u));height:calc(58*var(--u))}
+.lcd .bw{left:calc(40*var(--u));top:calc(764*var(--u));font:700 calc(140*var(--u))/1 Fustat,"Public Sans",sans-serif;letter-spacing:-.0338em;color:#312D2D;white-space:nowrap}
+.lcd .bw i{font-style:normal;opacity:.8}
+.lcd .half{left:0;right:0;top:calc(505*var(--u));bottom:0;background:#FDFFF4;border:1px solid rgb(91 92 99/.6)}
+.lcd .pnl{right:0;top:0;bottom:0;width:calc(1176*var(--u));background:#FDFFF4;border-left:1px solid rgb(24 24 26/.5)}
+.lcd .pnl.c{width:calc(950*var(--u));border:1px solid rgb(24 24 26/.5)}
+.lcd .pnl>*{position:absolute}
+.lcd .sq{width:calc(80*var(--u));height:calc(80*var(--u));background:#E2E2E2;border:1px dashed rgb(91 92 99/.45)}
+.lcd .box{inset:calc(80*var(--u));border:1px solid #DBDBDB}
+.lcd .hd{font-size:calc(83*var(--u));line-height:1;letter-spacing:-.024em;font-weight:500;color:#000}
+.lcd .hd i{display:block;font-style:normal;color:rgb(0 0 0/.4)}
+.lcd .sb{font-size:calc(32*var(--u));line-height:1;letter-spacing:-.031em;color:#000;opacity:.86;white-space:nowrap}
+.lcd .cols{inset:0 calc(40*var(--u));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(13.33*var(--u));pointer-events:none}
+.lcd .cols i{border:solid rgb(17 17 17/.2);border-width:0 1px}
+.lcd .cols,.lcd .sq,.lcd .box{transition:opacity .3s var(--arrive)}
+.lc.nogrid :is(.cols,.sq,.box){opacity:0}
+.lcb{all:unset;cursor:pointer;position:absolute;top:var(--mid,50%);translate:0 -50%;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#fff;background:rgb(20 20 24/.45);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 rgb(255 255 255/.18),inset 0 0 0 1px rgb(255 255 255/.08);opacity:0;transition:opacity .24s var(--arrive),background-color .24s var(--arrive)}
+.lcb:hover{background:rgb(20 20 24/.6)}
+.lcb.nx{right:12px}.lcb.pv{left:calc((100% - 32px)/3.6 + 44px)}
+.lcb[hidden]{display:none}
+@media(hover:hover){.lcv:hover .lcb{opacity:1}}
+.lcb:focus-visible{opacity:1;outline:2px solid var(--ember);outline-offset:2px}
+@media(hover:none){.lcb{display:none}}
+.lcn{display:flex;gap:6px;margin-top:12px;padding-left:calc((100% - 32px)/3.6 + 32px)}
+.lcn button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;background:var(--panel);color:#555;transition:background-color .2s var(--arrive),color .2s var(--arrive)}
+.lcn .gt{width:auto;display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:0 12px;border-radius:14px;font-size:13px;white-space:nowrap}
+.lcn .gt i{font-size:15px}
+.lcn button:hover{color:var(--ink)}
+.lcn button[aria-current=true]{background:var(--ink);color:#fff}
+.lcn button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+@media(max-width:900px){.lcs{grid-template-columns:minmax(0,1fr);gap:20px;align-content:space-between}.lcn{padding-left:0}.lcb.pv{left:12px}.lcs .lcp{width:100%}}
+@media(pointer:coarse){.lcn{gap:8px}.lcn button{width:40px;height:40px;font-size:14px}.lcn .gt{width:auto;border-radius:20px;font-size:14px}}
+.exs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-40px;padding-right:40px;scrollbar-width:none;cursor:grab;user-select:none}
+.exs::-webkit-scrollbar{display:none}
+@media(max-width:700px){.exs{margin-right:-18px;padding-right:18px}}
+.exs.drag{cursor:grabbing;scroll-snap-type:none}
+.exs.drag *{pointer-events:none}
+.exs img{-webkit-user-drag:none}
+.exs figure{margin:0;flex:0 0 min(78%,860px);scroll-snap-align:start}
+.exs figure img{display:block;width:100%;height:auto;aspect-ratio:10/7;object-fit:cover;border-radius:14px;background:var(--panel)}
+.exs figcaption{font-size:13px;color:#3d3d3d;padding:12px 2px 0}
+.exnav{display:flex;gap:6px;justify-content:flex-end;margin-bottom:12px}
+.exnav button{all:unset;transition:background-color .3s var(--arrive);cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:18px}
+.exnav button:hover{background:var(--panel2)}
+</style>
+<article class="page" id="p-layout" data-title="Layout">
+  <header class="band lband" data-banner="layout"><img class="fb" src="banner-layout.jpg" alt=""><canvas aria-hidden="true"></canvas><div class="shade"></div><h1>Layout</h1></header>
+  <div class="body">
+    <section class="sec" id="lay-over" data-sub="Overview">
+      <span class="label">Overview</span>
+      <p class="stmt rv">Every Scalix layout is the cover, rearranged. The logo sits small in the top left, the headline runs large along the bottom, one flower fills the open middle, and a short line of copy sits bottom right. Strict structure, lots of room.</p>
+    </section>
+    <section class="sec" id="lay-grid" data-sub="Grid">
+      <div class="sh rv"><h2>Grid</h2><p>One grid for every format. Move through the four layouts to see how the logo, headlines and the flower sit on it.</p></div>
+      <div class="lc" id="lc" role="group" aria-roledescription="carousel" aria-label="Layouts on the grid"></div>
+    </section>
+    <section class="sec" id="lay-ex" data-sub="Examples">
+      <div class="sh rv"><h2>Examples</h2><p>The same rules across formats. These are starting points, not templates: move the flower to suit the crop, never the logo or the headline.</p></div>
+      <div class="exnav"><button aria-label="Previous example" data-ex="-1"><i class="ri-arrow-left-line"></i></button><button aria-label="Next example" data-ex="1"><i class="ri-arrow-right-line"></i></button></div>
+      <div class="exs" id="exs"></div>
+    </section>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+<!-- 06 PHOTOGRAPHY -->
+<style>
+.ol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:760px){.ol{grid-template-columns:minmax(0,1fr)}}
+.ol ol{list-style:none;margin:0;padding:0;grid-column:2;border-top:1px solid var(--line)}
+@media(max-width:760px){.ol ol{grid-column:1}}
+.ol li{display:grid;grid-template-columns:36px minmax(0,1fr);padding:22px 0;border-bottom:1px solid var(--line)}
+.ol li span{font-size:13px;color:var(--faint);padding-top:6px}
+.ol li b{font-size:22px;font-weight:500;letter-spacing:-.03em;display:block;margin-bottom:6px}
+.ol li p{font-size:15px;color:var(--mute);line-height:1.5}
+.mason{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mason img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px}
+.mason .w{grid-column:span 6;aspect-ratio:10/7}
+.mason .h{grid-column:span 3;aspect-ratio:63/46}
+.mason .p{grid-column:span 3;aspect-ratio:630/791}
+.mason .t{grid-column:span 2;aspect-ratio:7/11}
+
+</style>
+<article class="page" id="p-photography" data-title="Photography">
+  <header class="band lband" data-banner="photography"><img class="fb" src="banner-photography.jpg" alt=""><canvas aria-hidden="true"></canvas><div class="shade"></div><h1>Photography</h1></header>
+  <div class="body">
+    <section class="sec" id="ph-over" data-sub="Overview">
+      <div class="sh rv"><h2>Overview</h2><p>Our imagery is one flower, close up, held in a pale haze of dots. Where Scalix looks, the haze clears and the flower comes into focus: noise in, signal out. Each channel has its own colour: Ember for Google Ads, Aqua for LinkedIn Ads, Violet for MCP. We never show screens, dashboards, circuitry or stock office teams; people appear only as tight portraits of the team, set on Paper.</p></div>
+    </section>
+    <section class="sec" id="ph-prin" data-sub="Principles">
+      <div class="ol"><div class="sh rv" style="grid-column:1/-1;margin-bottom:0"><h2>Principles</h2><p>Three qualities make a picture ours. Check every new one against them before it is used.</p></div>
+        <ol>
+          <li><span>01</span><div><b>One colour leads</b><p>Each picture is tinted one flower colour: Ember, Aqua or Violet. The haze, the ground and the stem stay neutral.</p></div></li>
+          <li><span>02</span><div><b>Close and centred</b><p>One bloom fills a third to half of the frame. No vases, no gardens, nothing in the middle distance, and no people or objects.</p></div></li>
+          <li><span>03</span><div><b>Room for type</b><p>Keep one calm stretch of haze, usually lower left, where a headline or the logo can sit without crossing a petal.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="sec" id="ph-style" data-sub="Style">
+      <div class="sh rv"><h2>Style</h2><p>A set of eleven shows the range. New pictures should sit comfortably beside these: flowers close up, soft light, petals blurred by movement or thin enough to see through, and a plain background, pale or dark.</p></div>
+      <div class="mason">
+        <img class="w" src="photo-orange.jpg" width="2600" height="1821" loading="lazy" alt="Orange poppy glowing against a rust background">
+        <img class="t" src="photo-blur-orange.jpg" width="1400" height="2201" loading="lazy" alt="Orange flower with petals blurred by movement">
+        <img class="t" src="photo-veins.jpg" width="1400" height="2171" loading="lazy" alt="Underside of a red flower with fine veins, with the ScalixAI logo in white">
+        <img class="t" src="photo-red.jpg" width="1400" height="2199" loading="lazy" alt="Red flowers with overlapping, see-through petals">
+        <img class="h" src="photo-tulip.jpg" width="2000" height="1459" loading="lazy" alt="Pink petals falling against a pale blue background">
+        <img class="h" src="photo-anemone.jpg" width="2000" height="1459" loading="lazy" alt="White anemone and orange petals, close up">
+        <img class="p" src="photo-violet.jpg" width="2000" height="2511" loading="lazy" alt="Violet blossom on a dark branch against white">
+        <img class="p" src="photo-yellow-stem.jpg" width="2000" height="2511" loading="lazy" alt="Tall yellow flower stem against a dark to pale background">
+        <img class="h" src="photo-sweet-pea.jpg" width="2000" height="1459" loading="lazy" alt="Yellow sweet pea against a soft evening gradient">
+        <img class="h" src="photo-coral.jpg" width="2000" height="1459" loading="lazy" alt="Coral flower blurred by movement against blue">
+        <img class="w" src="photo-night.jpg" width="2600" height="1819" loading="lazy" alt="Two pale pink flowers in deep teal shade">
+      </div>
+    </section>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+<!-- 07 APPLICATIONS -->
+<style>
+.mos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mos .pn{display:grid;place-items:center;padding:clamp(18px,3vw,40px)}
+.mos .w{grid-column:span 6;height:clamp(380px,46vw,640px)}
+.mos .h{grid-column:span 3;height:clamp(320px,32vw,460px)}
+.mos .t{grid-column:span 2;height:clamp(320px,32vw,460px)}
+@media(max-width:760px){.mos .h,.mos .t{grid-column:span 6}}
+.site{width:100%;max-width:1060px;background:#FDFEF8;color:#141110;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -28px rgb(0 0 0/.4);container-type:inline-size}
+.site .bar{display:flex;gap:5px;padding:9px 12px;background:#E6E4DC}
+.site .bar i{width:9px;height:9px;border-radius:50%;background:#CFC9B8}
+.site .nv{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:2.4cqw 4cqw;font-size:1.3cqw}
+.site .nv .lk{font-size:1.9cqw}
+.site .nv div{display:flex;gap:2.4cqw;align-items:center;color:#5E5650}
+.site .nv b{background:#141110;color:#EEEADB;font-weight:500;padding:.8cqw 1.4cqw;border-radius:.5cqw}
+.site .hb{display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:0 4cqw 4cqw;position:relative;min-height:36cqw}
+.site .hb img{position:absolute;right:0;top:-6cqw;width:62%;height:calc(100% + 6cqw);object-fit:cover}
+.site .hb h4{position:relative;font-size:5cqw;line-height:1;letter-spacing:-.05em;font-weight:600}
+.site .hb p{position:relative;font-size:1.35cqw;color:#5E5650;margin:1.6cqw 0 0;max-width:30ch}
+.site .hb .ct{position:relative;display:inline-block;margin-top:2cqw;background:#E2471F;color:#fff;font-size:1.3cqw;padding:1cqw 1.6cqw;border-radius:.5cqw}
+.post{position:relative;container-type:inline-size;overflow:hidden;box-shadow:0 24px 50px -28px rgb(0 0 0/.45);background:#FDFEF8}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post .in{position:absolute;inset:7cqw;display:flex;flex-direction:column;justify-content:space-between}
+.post .lk{font-size:5.6cqw}
+.post h4{font-weight:600;letter-spacing:-.05em;line-height:1}
+.badge{height:88%;aspect-ratio:85/125;background:#FDFEF8;color:#141110;border-radius:10px;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 24px 50px -28px rgb(0 0 0/.45)}
+.badge::before{content:"";position:absolute;top:5cqw;left:50%;translate:-50% 0;width:22cqw;height:4cqw;border-radius:9cqw;background:#E6E4DC;z-index:2}
+.badge img{position:absolute;inset:auto 0 0 0;height:50%;width:100%;object-fit:cover}
+.badge .in{position:absolute;inset:16cqw 9cqw auto;display:grid;gap:3cqw}
+.badge small{font-size:5cqw;color:#5E5650}
+.badge b{font-size:12cqw;line-height:1;letter-spacing:-.05em;font-weight:600}
+.badge .lk{position:absolute;left:9cqw;bottom:7cqw;font-size:7cqw;z-index:2}
+.soc{height:clamp(420px,44vw,560px);display:block!important;position:relative}
+.prof{position:absolute;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -26px rgb(0 0 0/.35);font-size:14px;color:#111}
+.prof .cv{height:96px;overflow:hidden}
+.prof .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.prof .av{width:72px;height:72px;border-radius:12px;background:#141110;display:grid;place-items:center;margin:-36px 0 0 18px;position:relative;border:3px solid #fff;--symc:#FF4B14}
+.prof .av.r{border-radius:50%}
+.prof .av svg{width:40px;height:40px}
+.prof .bd{padding:10px 18px 16px}
+.prof .bd b{font-size:19px;display:block;font-weight:600}
+.prof .bd p{color:#555;margin:4px 0 8px}
+.prof .bd .m{color:#777;font-size:13px}
+.prof .btns{display:flex;gap:8px;margin-top:10px}
+.prof .btns span{border:1px solid #ccc;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600}
+.prof .btns span:first-child{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:760px){.posts{grid-template-columns:minmax(0,1fr)}}
+.phone{height:88%;aspect-ratio:9/19;border-radius:30px;padding:8px;background:#141110;box-shadow:0 24px 50px -26px rgb(0 0 0/.45)}
+.phone .post{height:100%;border-radius:23px;box-shadow:none}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:min(86%,420px);border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -28px rgb(0 0 0/.45)}
+.feed>div{aspect-ratio:4/5}
+.feed .post{box-shadow:none}
+.mail{width:min(100%,640px);background:#fff;color:#111;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -28px rgb(0 0 0/.35);font-size:14px}
+.mail .hd{display:flex;gap:7px;align-items:center;padding:13px 16px;background:#F3F3F1;border-bottom:1px solid #E6E6E2}
+.mail .hd i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.mail .hd i:nth-child(2){background:#febc2e}.mail .hd i:nth-child(3){background:#28c840}
+.mail .f{padding:9px 24px;border-bottom:1px solid #EEE;color:#8a8a8a}
+.sig{display:flex;gap:14px;padding:26px 24px 30px;align-items:flex-start}
+.sig .av{width:46px;height:46px;border-radius:10px;background:#141110;display:grid;place-items:center;--symc:#FF4B14;flex:none}
+.sig .av svg{width:26px;height:26px}
+.sig .wm{font-size:24px;display:block;margin-bottom:8px}
+.sig b{display:block;font-weight:600}
+.sig .r{color:#8a8a8a;margin-bottom:10px;display:block}
+.sig dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:13px}
+.sig dt{font-weight:600}.sig dd{margin:0;color:#444}
+.sigbar{display:flex;justify-content:flex-end;gap:24px;margin-top:14px}
+.sigbar button{all:unset;cursor:pointer;font-size:15px;border-bottom:1px solid #111;padding-bottom:2px}
+</style>
+<article class="page" id="p-applications" data-title="Applications">
+  <header class="band lband" data-banner="applications"><img class="fb" src="banner-applications.jpg" alt=""><canvas aria-hidden="true"></canvas><div class="shade"></div><h1>Applications</h1></header>
+  <div class="body">
+    <section class="sec" id="ap-over" data-sub="Overview">
+      <span class="label">Overview</span>
+      <p class="stmt rv">The applications show the logo, colour, type and the flower working together. Each piece uses the cover layout or one of its variations, and nothing else.</p>
+    </section>
+    <section class="sec" id="ap-use" data-sub="In use">
+      <div class="sh rv"><h2>In use</h2><p>The flower carries most pieces, and the logo sits on a calm patch of haze or Night. Copy, names and figures in these mock-ups are sample content.</p></div>
+      <div class="mos">
+        <div class="pn w" style="background:#DCDCD8"><div class="site">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="nv"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><div><span>Services</span><span>Case studies</span><span>Pricing</span><b>Book a call</b></div></div>
+          <div class="hb"><img data-still="ember,paper,900,560,.5,.45,.8" alt=""><div><h4>Pipeline,<br><span style="opacity:.55">not impressions.</span></h4><p>Google Ads and LinkedIn Ads for B2B teams, measured against pipeline and closed revenue.</p><span class="ct">Book a call</span></div></div>
+        </div><span class="cap">Website</span></div>
+        <div class="pn h"><div class="post" style="width:92%;aspect-ratio:16/9;border-radius:6px">
+          <img data-still="ember,paper,1280,720,.62,.45,.9" alt="">
+          <div class="in"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:7.5cqw">Growth plan<br><span style="opacity:.5">Q1 2027</span></h4></div>
+        </div><span class="cap">Deck cover</span></div>
+        <div class="pn h" style="background:#DCDCD8"><div class="badge">
+          <img data-still="violet,paper,500,400,.5,.35,.9" alt="">
+          <div class="in"><small>Speaker</small><b>Your name</b><small>Scalix AI · Founder</small></div>
+          <div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div>
+        </div><span class="cap">Event badge</span></div>
+        <div class="pn t"><div class="post" style="height:88%;aspect-ratio:2/3">
+          <img data-still="ember,paper,600,900,.5,.4,.75" alt="">
+          <div class="in"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:11cqw">Every click<br>accounted for.</h4></div>
+        </div><span class="cap">Poster</span></div>
+        <div class="pn t" style="background:#DCDCD8"><div class="post" style="height:88%;aspect-ratio:2/3">
+          <img data-still="aqua,paper,600,900,.5,.4,.75" alt="">
+          <div class="in"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:12cqw">$1.44M<br><span style="font-size:5cqw;letter-spacing:0;font-weight:400;opacity:.7">pipeline from LinkedIn Ads</span></h4></div>
+        </div><span class="cap">Case study poster</span></div>
+        <div class="pn t"><div class="post" style="height:88%;aspect-ratio:1/3">
+          <img data-still="violet,paper,300,900,.5,.3,.6" alt="">
+          <div class="in"><svg viewBox="0 0 38 38" style="width:14cqw;height:14cqw"><use href="#sym"/></svg><h4 style="font-size:15cqw">Nine years inside Google.</h4></div>
+        </div><span class="cap">Display ad</span></div>
+      </div>
+    </section>
+    <section class="sec" id="ap-soc" data-sub="Social media">
+      <div class="sh rv"><h2>Social media</h2><p>The profile picture is the orange symbol on Night on every network. Banners use the cover layout with the flower to the right, clear of the avatar. Posts lead with one number or one line, and the flower changes with the channel being talked about.</p></div>
+      <div class="pn soc">
+        <div class="prof" style="left:8%;top:12%;width:min(54%,560px)"><div class="cv"><img data-still="ember,paper,1200,220,.72,.45,.9" alt=""></div><div class="av"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></div><div class="bd"><b>Scalix AI</b><p>Google Ads, LinkedIn Ads and MCP for B2B teams. Measured against pipeline, not clicks.</p><span class="m">Advertising services · 2,400 followers</span><div class="btns"><span>+ Follow</span><span>Message</span></div></div></div>
+        <div class="prof" style="right:8%;bottom:10%;width:min(40%,380px)"><div class="cv" style="height:84px"><img data-still="aqua,paper,900,200,.7,.45,.9" alt=""></div><div class="av r"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></div><div class="bd"><b>Scalix AI</b><span class="m">@scalixai</span><p>Nine years inside Google. Now in your account, every day.</p><span class="m"><b style="display:inline;font-size:13px">184</b> Following · <b style="display:inline;font-size:13px">12.4K</b> Followers</span></div></div>
+        <span class="cap">LinkedIn and X · sample counts</span>
+      </div>
+      <div class="posts">
+        <div class="pn" style="height:clamp(420px,40vw,560px);display:grid;place-items:center"><div class="phone"><div class="post"><img data-still="ember,paper,450,950,.5,.4,.85" alt=""><div class="in"><div class="lk" style="font-size:8cqw"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:16cqw">20×<br><span style="font-size:7cqw;font-weight:400;letter-spacing:0;opacity:.7">revenue scaled through Google Ads</span></h4></div></div></div><span class="cap">Post</span></div>
+        <div class="pn" style="height:clamp(420px,40vw,560px);display:grid;place-items:center;background:#DCDCD8"><div class="feed">
+          <div class="post"><img data-still="ember,paper,420,525,.5,.42,.8" alt=""></div>
+          <div class="post" style="background:#141110"><div class="in" style="color:#EEEADB;justify-content:center"><h4 style="font-size:11cqw">3.25×<br><span style="font-size:6cqw;font-weight:400;letter-spacing:0;opacity:.7">return on ad spend</span></h4></div></div>
+          <div class="post"><img data-still="aqua,paper,420,525,.5,.42,.8" alt=""></div>
+          <div class="post" style="background:#E2471F"><div class="in" style="color:#fff;justify-content:center"><h4 style="font-size:10cqw">Every click accounted for.</h4></div></div>
+          <div class="post"><img data-still="violet,paper,420,525,.5,.42,.8" alt=""></div>
+          <div class="post"><div class="in" style="justify-content:center;align-items:center"><div class="lk" style="font-size:9cqw"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div></div></div>
+        </div><span class="cap">Instagram grid</span></div>
+        <div class="pn" style="height:clamp(420px,40vw,560px);display:grid;place-items:center"><div class="phone"><div class="post"><img data-still="violet,paper,450,950,.5,.38,.85" alt=""><div class="in"><div class="lk" style="font-size:8cqw"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:13cqw">The engine<br><span style="opacity:.5">is live.</span></h4></div></div></div><span class="cap">Story</span></div>
+      </div>
+    </section>
+    <section class="sec" id="ap-sig" data-sub="Email signature">
+      <div class="sh rv"><h2>Email signature</h2><p>One signature for everyone. Copy it, paste it into Gmail, Outlook or Apple Mail, and change the name, role and contact details. No banners, quotes or social icons.</p></div>
+      <div class="pn" style="padding:clamp(24px,6vw,90px) 18px;display:grid;place-items:center"><div class="mail">
+        <div class="hd"><i></i><i></i><i></i></div>
+        <div class="f">To:</div><div class="f">Cc:</div><div class="f">Subject:</div>
+        <div class="sig"><span class="av"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></span><div><span class="wm">Scalix<i>AI</i></span><b>Your name</b><span class="r">Role</span><dl><dt>Email</dt><dd>name@scalix.ai</dd><dt>Phone</dt><dd>+1 555 010 0100</dd></dl></div></div>
+      </div></div>
+      <div class="sigbar"><button id="copySig">Copy signature <i class="ri-file-copy-line" aria-hidden="true"></i></button></div>
+    </section>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+<!-- 08 RESOURCES -->
+<style>
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:56px 0 20px;flex-wrap:wrap}
+.rhead h1{font-size:34px;letter-spacing:-.035em;font-weight:500}
+.rbtn{all:unset;transition:background-color .3s var(--arrive);cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;font-size:15px;font-weight:500;padding:10px 18px;border-radius:10px}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{border-bottom:1px solid var(--line)}
+.rlist .it{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 24px;gap:14px;align-items:center;padding:10px 8px;min-height:58px;text-decoration:none}
+.rlist .it:hover{background:rgb(0 0 0/.03)}
+.rlist .ic{width:40px;height:40px;border-radius:8px;background:var(--panel);display:grid;place-items:center;font-size:14px;color:#555;overflow:hidden}
+.rlist .ic svg{width:24px;height:24px}
+.rlist .nm{font-size:16px}
+.rlist .mt{font-size:15px;color:var(--mute)}
+.rlist .ar{font-size:18px;color:#333;text-align:right}
+.rbtn:hover{background:#2e2e2e}
+@media(max-width:600px){.rlist .it{grid-template-columns:40px minmax(0,1fr) 20px}.rlist .mt{display:none}}
+</style>
+<article class="page" id="p-resources" data-title="Resources">
+  <div class="body">
+    <div class="rhead"><h1>Resources</h1><button class="rbtn" data-copy="md"><i class="ri-download-2-line" aria-hidden="true"></i> Copy brand file</button></div>
+    <ul class="rlist" id="rlist"></ul>
+    <p class="label" style="margin-top:18px">This page can’t start downloads, so files copy to your clipboard as code. Outlined print masters live in the Figma file.</p>
+  </div>
+  <nav class="pager"></nav>
+</article>
+
+</main>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sym" viewBox="0 0 38 38"><path fill="var(--symc,#FF4B14)" d="M21.2635 3.17042C22.2389 3.12895 23.1878 3.49424 23.8838 4.17908L29.9379 10.1371L36.2215 15.9201C37.3912 16.9967 36.6294 18.9492 35.0399 18.9493H27.2494L31.0865 30.8791C31.5337 32.2696 30.3258 33.6303 28.8921 33.351L20.4453 31.704C20.085 33.3891 18.6315 34.7495 16.7482 34.8297C15.7726 34.8712 14.8234 34.5059 14.1275 33.821L8.07337 27.863L1.23819 20.5387C0.197412 19.4232 0.988407 17.6032 2.51404 17.6031H10.2964L6.92475 7.12064C6.47765 5.73013 7.68584 4.36966 9.11952 4.64916L17.5656 6.29539C17.9261 4.61051 19.3802 3.25056 21.2635 3.17042ZM16.8991 19.0324L20.3378 29.6686C20.4441 29.9973 20.5047 30.3276 20.5244 30.6533L24.2997 31.329C24.6887 31.3986 25.0118 31.0286 24.8903 30.6526L21.1334 19.0324H16.8991ZM3.91714 19.1751C3.30404 19.1753 2.98889 19.9092 3.41103 20.3538L11.0089 28.3567C11.4831 28.8562 12.2073 29.0291 12.8559 28.7974C13.3763 28.6116 13.6552 28.0462 13.486 27.5202L10.8018 19.1751H3.91714ZM13.7115 6.67108C13.3226 6.60145 12.9998 6.97121 13.1213 7.34716L16.4371 17.6031H20.6711L17.6734 8.3311C17.5671 8.00235 17.5065 7.67218 17.4868 7.34647L13.7115 6.67108ZM27.0299 9.54899C26.5325 9.10091 25.8293 8.9619 25.1988 9.18708C24.6542 9.38157 24.3623 9.97325 24.5393 10.5237L26.7436 17.3773H33.9015C34.5411 17.3773 34.8439 16.5885 34.3687 16.1605L27.0299 9.54899Z"/></symbol></defs></svg>
+
+<script>
+{
+const SYM=document.querySelector('#sym path').getAttribute('d');
+const COLS=[
+ {n:'Rust',h:'#B5340F',use:'Deep brand colour. “AI” on Sand.'},
+ {n:'Night',h:'#141110',use:'Dark slides and type.'},
+ {n:'Slate',h:'#3B3431',use:'Body text on Sand.'},
+ {n:'Snow',h:'#F7F4EA',use:'The light ground, and text on Charcoal.'},
+ {n:'Mist',h:'#DED8C6',use:'Sand panels.'},
+ {n:'Mint',h:'#FF6A3D',use:'The bright accent. “AI” on fabric.'}];
+const C=Object.fromEntries(COLS.map(c=>[c.n,c.h]));
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const cmyk=([r,g,b])=>{const R=r/255,G=g/255,B=b/255,k=1-Math.max(R,G,B);return[R,G,B].map(c=>Math.round((1-c-k)/(1-k)*100)).concat(Math.round(k*100)).join(', ')};
+const lum=h=>{const c=hex2(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const onTxt=h=>lum(h)>.3?'#141110':'#FDFEF8';
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)};
+const copy=async(t,l)=>{try{await navigator.clipboard.writeText(t);toast(l+' copied')}catch(e){toast('Copy was blocked by the browser')}};
+const LK=(sym,wm,f='1em')=>`<span class="lk" style="--symc:${sym};color:${wm};font-size:${f}"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></span>`;
+
+/* Logo: construction guides */
+{const lk=document.getElementById('consLk');['0','1.19em','1.4em','100%'].forEach(x=>{const v=document.createElement('span');v.className='v';v.style.left=x==='100%'?'auto':x;if(x==='100%')v.style.right='0';lk.appendChild(v)})}
+/* Logo tabs */
+document.querySelectorAll('.tabs').forEach(t=>{t.innerHTML=['Color','Black','White'].map((n,i)=>`<button aria-pressed="${i===0}" data-m="${n.toLowerCase()}">${n}</button>`).join('');t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const p=t.closest('.pn');p.dataset.mode=b.dataset.m;p.classList.toggle('dark',b.dataset.m==='white')})});
+/* Logo colours */
+const LC=[['Night','#141110','#FF4B14','#F7F4EA','#FF4B14'],['Slate','#3B3431','#FF4B14','#F7F4EA','#FF4B14'],['Rust','#B5340F','#F7F4EA','#F7F4EA','#F7F4EA'],['Mist','#DED8C6','#FF4B14','#141110','#FF4B14'],['Snow','#F7F4EA','#FF4B14','#141110','#FF4B14'],['Mint','#FF6A3D','#141110','#141110','#141110']];
+document.getElementById('lcol').innerHTML=LC.map(([n,bg,s,w,ai])=>`<div style="background:${bg};--aic:${ai};color:${w}">${LK(s,w)}<small><b>${n}</b> · ${bg}</small></div>`).join('');
+/* Misuse */
+
+/* Colour: bento */
+const FMT={hex:h=>h,rgb:h=>hex2(h).join(', '),cmyk:h=>cmyk(hex2(h))};
+const sw=c=>`<button class="sw" data-hex="${c.h}" style="background:${c.h};color:${onTxt(c.h)}"><b>${c.n}</b><small class="val"><span class="v">${c.h}</span><span class="cp" aria-hidden="true">Copy</span></small></button>`;
+document.getElementById('bento').innerHTML=`<div class="col lead">${sw(COLS[0])}</div><div class="col">${[1,2].map(i=>sw(COLS[i])).join('')}</div><div class="col">${[3,4,5].map(i=>sw(COLS[i])).join('')}</div>`;
+document.getElementById('bento').addEventListener('click',e=>{const b=e.target.closest('[data-hex]');if(b){const v=b.querySelector('.v').textContent;copy(v,v)}});
+const fsw=document.getElementById('fsw');
+const setPill=g=>{const b=g.querySelector('[aria-pressed=true]'),pill=g.querySelector('.pill');if(b.offsetWidth){pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft}px)`}};
+{const ro=new ResizeObserver(es=>es.forEach(e=>setPill(e.target)));document.querySelectorAll('.fsw').forEach(g=>ro.observe(g))}
+fsw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fsw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setPill(fsw);document.querySelectorAll('#bento .sw').forEach(t=>t.querySelector('.v').textContent=FMT[b.dataset.f](t.dataset.hex))});
+/* Proportion */
+const PR=[['Snow',40,['Snow']],['Mist',22,['Mist']],['Night',20,['Night']],['Rust',12,['Rust']],['Slate, Mint',6,['Slate','Mint']]];
+document.getElementById('prop').innerHTML=PR.map(([n,p,cs])=>`<div style="flex:${p} 1 0"><div class="bar">${cs.map(c=>`<i style="background:${C[c]}"></i>`).join('')}</div><div><small>${n}</small><b>${p}%</b></div></div>`).join('');
+/* Combinations */
+const CB=[['Snow','Rust','Night'],['Mist','Rust','Night'],['Snow','Slate','Slate'],['Mist','Slate','Slate'],['Night','Mint','Snow'],['Night','Mist','Mist'],['Slate','Mint','Snow'],['Rust','Snow','Snow'],['Mint','Night','Night'],['Mint','Slate','Slate']];
+document.getElementById('circ').innerHTML=CB.map(([g,a,b])=>{const r=Math.min(ratio(C[a],C[g]),ratio(C[b],C[g]));const lv=r>=7?'AAA':r>=4.5?'AA':'AA large only';const lab=a===b?`${a} on ${g}`:`${a} and ${b} on ${g}`;return`<figure><div class="c" style="background:${C[g]}"><svg viewBox="0 0 38 38" style="--symc:${C[a]}"><use href="#sym"/></svg>${a===b?'':`<svg viewBox="0 0 38 38" style="--symc:${C[b]}"><use href="#sym"/></svg>`}</div><figcaption>${lab}<span>${r.toFixed(1)}:1 · ${lv}</span></figcaption></figure>`}).join('');
+
+/* Typography */
+const tt=document.getElementById('ttxt'),ts=document.getElementById('tsize'),tsv=document.getElementById('tsv');
+const setT=()=>{const s=+ts.value;tt.style.fontSize=s+'px';tt.style.letterSpacing=(s>=60?-.05:s>=32?-.03:-.01)+'em';tsv.textContent=s;const q=(s-ts.min)/(ts.max-ts.min),d=document.getElementById('dial');d.style.setProperty('--p',q);d.classList.toggle('lo',q<.12)};
+if(innerWidth<600)ts.value=56;
+ts.addEventListener('input',setT);setT();
+document.getElementById('tw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tw button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tt.style.fontWeight=b.dataset.w;setPill(b.parentNode)});
+{const a=document.getElementById('tfl'),tip=a.querySelector('.tip');a.addEventListener('pointermove',e=>{const q=a.getBoundingClientRect(),x=Math.min(e.clientX-q.left+14,q.width-tip.offsetWidth-8),y=Math.min(e.clientY-q.top+14,q.height-40);tip.style.transform=`translate(${x}px,${y}px)`;tip.classList.add('at')});a.addEventListener('pointerleave',()=>tip.classList.remove('at'))}
+const HI=[['Display','80 / 1.0 · −5% · SemiBold','clamp(44px,6.4vw,80px)',600,'-.05em',1,'Brand guidelines'],['Headline 1','48 / 1.05 · −4% · SemiBold','clamp(32px,4vw,48px)',600,'-.04em',1.05,'Pipeline, not impressions.'],['Headline 2','32 / 1.1 · −3% · SemiBold','32px',600,'-.03em',1.1,'Every click accounted for.'],['Title','20 / 1.3 · −1% · Medium','20px',500,'-.01em',1.3,'Google Ads, LinkedIn Ads and MCP'],['Body','16 / 1.55 · Regular','16px',400,'0',1.55,'We run paid search and paid social for B2B teams and measure it against pipeline, CAC and closed revenue.'],['Caption','13 / 1.45 · Regular','13px',400,'0',1.45,'Results from a named client, stated plainly and never rounded up.']];
+document.getElementById('hier').innerHTML=HI.map(([n,m,s,w,l,lh,x])=>`<div class="row"><small><b>${n}</b>${m}</small><div style="font-size:${s};font-weight:${w};letter-spacing:${l};line-height:${lh}">${x}</div></div>`).join('');
+
+/* Layout formats */
+const F=(ar,o={})=>{const [a,b]=ar.split('/').map(Number);const land=a/b>=1;const W=land?900:Math.round(900*a/b),H=land?Math.round(900*b/a):900;const m=land?(6*b/a)+'cqw':'6cqw';const hs=o.hs||(a/b>2.5?4:land?6.4:11);const ls=o.ls||(a/b>2.5?2.4:land?3.4:6);
+ const img=o.split?`<img data-still="${o.h||'aqua'},paper,${Math.round(W/2)},${H},.5,.45,.8" alt="" style="left:50%;width:50%">`:`<img data-still="${o.h||'ember'},paper,${W},${H},${o.fx||.55},${o.fy||.45},${o.amt||.8}" alt="">`;
+ const cen=`<span class="lk" style="font-size:${ls}cqw"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></span><div class="hl" style="font-size:${hs}cqw;${o.split?'max-width:44%':''}">${o.t}</div>${o.sub&&!o.split&&land?`<div class="fsub">${o.sub}</div>`:''}`;
+ return`<div class="fmt" style="--m:${m};aspect-ratio:${ar};${land?'width:100%;max-height:100%':'height:100%'}">${img}${cen}</div>`};
+/* Grid carousel */
+{const SY=c=>`<svg class="sy" viewBox="0 0 38 38" style="--symc:${c}" aria-hidden="true"><use href="#sym"/></svg>`,BW='<div class="bw">Scalix<i>AI</i></div>';
+const IM=n=>`<img class="im" data-lay="${n}" alt=""><canvas class="im" aria-hidden="true"></canvas>`;
+const CO=`<div class="cols" aria-hidden="true">${'<i></i>'.repeat(6)}</div>`;
+const SQ=['left:0;top:0','right:0;top:0','left:0;bottom:0','right:0;bottom:0'].map(p=>`<span class="sq" style="${p}"></span>`).join('')+'<span class="box"></span>';
+const HD=(st,sb)=>`<div class="hd" style="${st}">Heading<i>(Pipeline, not impressions.)</i></div><div class="sb" style="${sb}">Subheading goes here</div>`;
+const LS=[
+ ['Setup',['The standard margin is 6% of the format’s shortest side, and gutters are a third of the margin. Every format has six columns, from a story to a stage screen.','Generally, the symbol’s height is 1/12 of the shortest side, and the headline spans at least four columns.'],`<div class="lcd t">${IM('setup')}${CO}${SY('#272727')}${BW}</div>`],
+ ['Logo',['The symbol sits in the top left corner, on the margin. The wordmark runs large and stands on the bottom margin.','The flower can fill the whole format or only its top half, with plain paper below it.'],`<div class="lcd t">${IM('logo')}<div class="half"></div>${CO}${SY('#272727')}${BW}</div>`],
+ ['Photography',['In wide formats the flower fills the left side, edge to edge, with the symbol in its top left corner. Type stays on the paper beside it, inside an even margin.','The headline starts top left and the subheading stands on the bottom margin.'],`<div class="lcd w">${IM('photo')}<div class="pnl">${SQ}${HD('left:calc(93*var(--u));top:calc(92*var(--u));white-space:nowrap','left:calc(93*var(--u));top:calc(796*var(--u))')}</div>${SY('#E2471F')}</div>`],
+ ['Centred',['The same layout, centre aligned. The flower and the paper take half each, with the flower running edge to edge.','On the paper side the headline and subheading stack in the middle, centred between the margins. Use it for short messages of one or two lines.'],`<div class="lcd w">${IM('centred')}<div class="pnl c">${SQ}${HD('left:calc(188*var(--u));width:calc(574*var(--u));top:calc(306*var(--u));text-align:center','left:0;right:0;top:calc(581*var(--u));text-align:center')}</div>${SY('#E2471F')}</div>`]];
+const lc=document.getElementById('lc');
+lc.innerHTML=`<div class="lcv" style="position:relative"><div class="lcw"><div class="lct">${LS.map(([t,ps,art],i)=>`<div class="lcs" role="group" aria-label="${i+1} of ${LS.length}: ${t}"><div class="tx"><h3>${t}</h3>${ps.map(p=>`<p>${p}</p>`).join('')}</div><div class="lcp">${art}</div></div>`).join('')}</div></div><button class="lcb pv" aria-label="Previous layout"><i class="ri-arrow-left-line"></i></button><button class="lcb nx" aria-label="Next layout"><i class="ri-arrow-right-line"></i></button></div><div class="lcn">${LS.map(([t],i)=>`<button aria-label="Go to ${i+1}: ${t}">${i+1}</button>`).join('')}<button class="gt" aria-pressed="true"><i class="ri-layout-column-line" aria-hidden="true"></i><span>Hide grid</span></button></div>`;
+const gt=lc.querySelector('.gt');gt.addEventListener('click',()=>{const off=lc.classList.toggle('nogrid');gt.setAttribute('aria-pressed',String(!off));gt.lastChild.textContent=off?'Show grid':'Hide grid'});
+const tr=lc.querySelector('.lct'),ss=[...tr.children],ds=[...lc.querySelectorAll('.lcn button:not(.gt)')],pv=lc.querySelector('.pv'),nx=lc.querySelector('.nx');let at=0;
+const go=i=>{at=Math.max(0,Math.min(ss.length-1,i));tr.style.transform=`translateX(calc(${-at}*(100% + var(--gap))))`;ss.forEach((e,j)=>{e.classList.toggle('on',j===at);e.inert=j!==at});ds.forEach((d,j)=>j===at?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));pv.hidden=at===0;nx.hidden=at===ss.length-1};
+ds.forEach((d,i)=>d.addEventListener('click',()=>go(i)));pv.addEventListener('click',()=>{go(at-1);if(pv.hidden)nx.focus({preventScroll:true})});nx.addEventListener('click',()=>{go(at+1);if(nx.hidden)pv.focus({preventScroll:true})});
+lc.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(at+d);if(ds.includes(document.activeElement))ds[at].focus({preventScroll:true})}});
+let x0=null;const w=lc.querySelector('.lcw');w.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});w.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(at+(dx<0?1:-1))});
+const mid=()=>{const p=ss[at].querySelector('.lcp'),b=lc.querySelector('.lcv');if(p.offsetHeight)b.style.setProperty('--mid',p.getBoundingClientRect().top-b.getBoundingClientRect().top+p.offsetHeight/2+'px')};
+{const ro=new ResizeObserver(mid);ro.observe(lc)}
+go(0)}
+/* Examples */
+const EX=[
+ ['street','Street billboard · photography layout','Billboard at the edge of a road: orange flower on the left, headline “Scale Smarter. Grow Faster.” on the right'],
+ ['rooftop','Rooftop billboard · centred layout','Rooftop billboard against a blue sky: pink flower on the left, centred headline “Less Guesswork. More Growth.”'],
+ ['bus-stop','Bus stop billboard · photography layout','Wide billboard behind a bench: two flowers on the left, headline “Growth, Backed by Google Experience.”'],
+ ['wall','Wall poster · setup layout','Poster on a brick wall: a pale red flower fills the format, with the symbol top left and the ScalixAI wordmark along the bottom'],
+ ['station','Station screen · logo layout','Upright screen in a station hall: violet flower in the top half, ScalixAI wordmark on plain paper below'],
+ ['roadside','Roadside poster · setup layout','Free-standing poster on a pavement: a bird of paradise flower with the symbol top left and the ScalixAI wordmark along the bottom']];
+document.getElementById('exs').innerHTML=EX.map(([f,c,alt])=>`<figure><img src="example-${f}.jpg" width="1800" height="1260" loading="lazy" draggable="false" alt="${alt}"><figcaption>${c}</figcaption></figure>`).join('');
+/* Drag to scroll (mouse); touch scrolls natively */
+const dragger=el=>{let x0=0,s0=0,down=false,moved=false;
+ el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>4){moved=true;el.classList.add('drag')}if(moved)el.scrollLeft=s0-dx});
+ addEventListener('pointerup',e=>{if(!down)return;down=false;if(!moved)return;el.classList.remove('drag');const dx=e.clientX-x0,left=el.getBoundingClientRect().left;const ks=[...el.children].map(k=>k.getBoundingClientRect().left-left);let t=0;if(Math.abs(dx)<60){t=ks.reduce((m,v)=>Math.abs(v)<Math.abs(m)?v:m,ks[0])}else if(dx<0){t=ks.find(v=>v>1)??0}else{t=[...ks].reverse().find(v=>v<-1)??0}el.scrollTo({left:el.scrollLeft+t,behavior:'smooth'})})};
+document.querySelectorAll('.exs').forEach(dragger);
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{const x=document.getElementById('exs');x.scrollBy({left:+b.dataset.ex*x.firstElementChild.clientWidth,behavior:'smooth'})}));
+
+/* Resources */
+const svgOf=c=>`<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none"><path d="${SYM}" fill="${c}"/></svg>`;
+const FIG='https://www.figma.com/design/4LSu6sLSZfCseKdMBuMUh8/Flowtrix-%3C%3E-Scalix-AI?node-id=10970-15056';
+const PAY={
+ lockup:[`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="38" viewBox="0 0 190 38" fill="none"><path d="${SYM}" fill="#FF4B14"/><text x="46" y="30" font-family="Spline Sans, sans-serif" font-weight="500" font-size="32" letter-spacing="-1.36" fill="#141110">Scalix<tspan fill-opacity=".64">AI</tspan></text></svg>`,'Primary logo SVG'],
+ sym:[svgOf('#FF4B14'),'Symbol SVG'],symw:[svgOf('#F7F4EA'),'Snow symbol SVG'],
+ css:[':root{\n'+COLS.map(c=>`  --scalix-${c.n.toLowerCase().replace(' ','-')}: ${c.h};`).join('\n')+'\n  --scalix-font: "Public Sans", system-ui, sans-serif;\n}','Colour tokens'],
+ md:[`# Scalix AI brand\n\nScalix AI runs Google Ads, LinkedIn Ads and MCP for B2B teams, measured against pipeline.\n\n## Colour\n${COLS.map(c=>`- ${c.n} ${c.h}: ${c.use}`).join('\n')}\n- Snow or Mist is the ground, Night for type and dark slides. Rust is the first thing seen but a small field. Mint is one accent per piece, never a large ground.\n\n## Type\n- Public Sans only. Regular 400 body, Medium 500 labels and buttons, SemiBold 600 headlines.\n- Sentence case everywhere. Headlines tight (-4% to -5% tracking). Two-tone headlines: second line at 50-60%.\n\n## Logo\n- Ribbon symbol in orange #FF4B14 plus wordmark "Scalix" (Ink) + "AI" (64% Ink), Spline Sans Medium.\n- Clearspace: half the symbol height on every side. Never stretch, rotate, recolour, outline, add effects or fade it.\n\n## Layout\n- Six columns, 6% margin of the shortest side. Logo top left, headline along the bottom, flower in the open middle, supporting copy bottom right.\n\n## Imagery\n- One flower, close up, in a pale haze of dots that clears where Scalix looks. Flower tints: Ember for Google Ads, Aqua for LinkedIn Ads, Violet for MCP (image tints, not palette colours).\n- No screens, dashboards, circuitry or stock office photos.\n`,'Brand file']};
+const RES=[
+ ['lockup',`<svg viewBox="0 0 38 38"><use href="#sym"/></svg>`,'Primary logo','SVG · copy'],
+ ['sym',`<svg viewBox="0 0 38 38"><use href="#sym"/></svg>`,'Symbol','SVG · copy'],
+ ['symw',`<span style="width:100%;height:100%;display:grid;place-items:center;background:#141110;--symc:#FDFEF8"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></span>`,'Symbol, Snow','SVG · copy'],
+ ['css',`<span style="width:100%;height:100%;background:conic-gradient(#B5340F 0 30%,#141110 0 50%,#3B3431 0 62%,#F7F4EA 0 80%,#DED8C6 0 92%,#FF6A3D 0)"></span>`,'Colour palette','6 colours · CSS'],
+ ['https://fonts.google.com/specimen/Public+Sans','<i class="ri-font-size" style="font-size:20px"></i>','Public Sans','Google Fonts'],
+ ['https://fonts.google.com/specimen/Spline+Sans','<i class="ri-font-size" style="font-size:20px"></i>','Spline Sans · wordmark only','Google Fonts'],
+ [FIG,'<i class="ri-image-2-line" style="font-size:20px"></i>','Flower and haze shader','Figma'],
+ ['md','<i class="ri-file-text-line" style="font-size:20px"></i>','Brand file for AI','Markdown · copy']];
+document.getElementById('rlist').innerHTML=RES.map(([k,ic,n,m])=>{const ext=k.startsWith('http');return`<li>${ext?`<a class="it" href="${k}">`:`<button class="it" data-copy="${k}">`}<span class="ic">${ic}</span><span class="nm">${n}</span><span class="mt">${m}</span><span class="ar"><i class="${ext?'ri-arrow-right-up-line':'ri-download-2-line'}"></i></span>${ext?'</a>':'</button>'}</li>`}).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const [t,l]=PAY[b.dataset.copy];copy(t,l)}});
+document.getElementById('copySig').addEventListener('click',()=>copy(`<table cellpadding="0" cellspacing="0" style="font-family:'Public Sans',Arial,sans-serif;font-size:14px;color:#111"><tr><td style="vertical-align:top;padding-right:14px"><div style="width:46px;height:46px;border-radius:10px;background:#141110"></div></td><td><span style="font-size:22px;font-weight:600">Scalix</span><span style="font-size:22px;font-weight:600;color:#8a8784">AI</span><br><b>Your name</b><br><span style="color:#8a8a8a">Role</span><br><b>Email</b> name@scalix.ai<br><b>Phone</b> +1 555 010 0100</td></tr></table>`,'Signature'));
+
+
+/* Navigation */
+const PAGES=[...document.querySelectorAll('.page')].map(p=>({id:p.id.slice(2),title:p.dataset.title,el:p,subs:[...p.querySelectorAll('[data-sub]')].map(s=>({id:s.id,t:s.dataset.sub,el:s}))}));
+const nav=document.getElementById('nav');
+nav.innerHTML=PAGES.map((p,i)=>`<li data-p="${p.id}"><a href="#${p.id}"><span>${String(i+1).padStart(2,'0')}</span>${p.title}</a>${p.subs.length?`<ul class="sub">${p.subs.map(s=>`<li><button data-to="${s.id}">${s.t}</button></li>`).join('')}</ul>`:''}</li>`).join('');
+PAGES.forEach((p,i)=>{const pg=p.el.querySelector('.pager');if(!pg)return;const a=PAGES[i-1],b=PAGES[i+1];const cell=(x,j,arr)=>`<a href="#${x.id}"><b><small>${String(j+1).padStart(2,'0')}</small>${x.title}</b><span aria-hidden="true">${arr}</span></a>`;pg.innerHTML=(a?cell(a,i-1,'<i class="ri-arrow-left-line"></i>'):'<span></span>')+(b?cell(b,i+1,'<i class="ri-arrow-right-line"></i>'):'<span></span>')});
+/* Arrow and download icons roll in their own direction on hover */
+document.querySelectorAll('.pager i,.exnav i,.lcb i,.rlist .ar i,.rbtn i').forEach(i=>{const w=document.createElement('span');w.className='roll';w.setAttribute('aria-hidden','true');const c=i.className;const [x,y]=/up/.test(c)?[1,-1]:/down/.test(c)?[0,1]:/left/.test(c)?[-1,0]:[1,0];w.style.setProperty('--dx',x);w.style.setProperty('--dy',y);i.replaceWith(w);w.append(i,i.cloneNode())});
+const side=document.getElementById('side'),menu=document.getElementById('menu');
+const closeSide=()=>{side.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(o))});
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-to]'),a=e.target.closest('a');if(b){document.getElementById(b.dataset.to)?.scrollIntoView({behavior:'smooth'});closeSide()}else if(a){if(a.getAttribute('href')===(location.hash||'#introduction')){e.preventDefault();cur='';show(true)}closeSide()}});
+let cur='';
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){nav.querySelectorAll('.sub button').forEach(b=>b.classList.toggle('on',b.dataset.to===en.target.id))}})},{rootMargin:'-35% 0px -60% 0px'});
+PAGES.forEach(p=>p.subs.forEach(s=>spy.observe(s.el)));
+const GROUP={introduction:'start'};
+const mark=id=>{nav.querySelectorAll(':scope>li').forEach(li=>li.classList.toggle('on',li.dataset.p===id));const p=PAGES.find(x=>x.id===id);document.title=(id==='introduction'?'':p.title+' · ')+'Scalix AI brand guidelines'};
+let grp='';
+const show=smooth=>{const id=location.hash.slice(1)||'introduction';const p=PAGES.find(x=>x.id===id)||PAGES[0];const g=GROUP[p.id]||p.id;
+ if(g!==grp){grp=g;PAGES.forEach(x=>x.el.classList.toggle('on',(GROUP[x.id]||x.id)===g))}
+ cur=p.id;mark(p.id);nav.querySelectorAll('.sub button').forEach(b=>b.classList.toggle('on',b.dataset.to===p.subs[0]?.id));
+ if(p.id==='logo')window.scrollTo({top:p.el.getBoundingClientRect().top+scrollY-(document.querySelector('.mtop')?.offsetHeight||0),behavior:smooth===true?'smooth':'instant'});else window.scrollTo({top:0,behavior:smooth===true?'smooth':'instant'});
+ window.__bloomActive?.(g==='start'&&scrollY<innerHeight)};
+/* In the intro + logo run, the sidebar follows the scroll */
+new IntersectionObserver(es=>es.forEach(en=>window.__bloomActive?.(en.isIntersecting&&grp==='start'))).observe(document.getElementById('cover'));
+addEventListener('hashchange',show);
+/* Reveal */
+const rv=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');rv.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv').forEach(e=>{e.classList.add('pre');rv.observe(e)});
+/* Search */
+const IDX=PAGES.map(p=>({id:p.id,t:p.el.textContent.toLowerCase()}));
+document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let n=0;nav.querySelectorAll(':scope>li').forEach(li=>{const hit=!q||IDX.find(x=>x.id===li.dataset.p).t.includes(q);li.classList.toggle('hide',!hit);if(hit)n++});document.getElementById('nohit').hidden=n>0});
+/* ---------- Bloom · Reveal shader (ported from the Figma effect) ---------- */
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform vec4 ua,ub,uc,ud,ue,uf,utx;uniform float uhue;uniform sampler2D tex;
+float h21(vec2 q){vec2 p=fract(q*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
+float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+vec3 hue(vec3 c,float a){if(a==0.)return c;const mat3 toY=mat3(.299,.596,.211,.587,-.274,-.523,.114,-.322,.312);const mat3 toR=mat3(1.,1.,1.,.956,-.272,-1.106,.621,-.647,1.703);vec3 y=toY*c;float h=atan(y.z,y.y)+a,ch=length(y.yz);return clamp(toR*vec3(y.x,ch*cos(h),ch*sin(h)),0.,1.);}
+vec4 rd(vec2 uv){vec2 t=(clamp(uv,0.,1.)-.5)*utx.xy+utx.zw;if(t.x<0.||t.y<0.||t.x>1.||t.y>1.)return vec4(uc.xyz,1.)*(1.-uf.w);vec4 s=texture2D(tex,t);vec3 c=s.rgb/max(s.a,.0001);float k=mix(1.,smoothstep(.03,.3,1.-min(min(c.r,c.g),c.b)),uf.w);return vec4(hue(c,uhue),1.)*s.a*k;}
+vec3 sc(vec4 s,vec3 bg){return s.a>.002?s.rgb/max(s.a,.0001):bg;}
+void main(){
+ float W=max(ua.x,1.),H=max(ua.y,1.),t=ua.z;vec3 bg=uc.xyz;
+ vec2 uv=vec2(gl_FragCoord.x/W,1.-gl_FragCoord.y/H);
+ vec2 asp=vec2(W/min(W,H),H/min(W,H));vec2 p=uv*asp;vec2 px=uv*vec2(W,H);
+ vec2 lc=ub.xy,tc=ub.zw;float r=max(ue.x*ue.y*(1.+uf.z),.0001);float soft=clamp(ue.z,.02,.98);
+ float wob=(vn(p*5.5+vec2(t*.55,-t*.4))-.5)*.5*uf.y+(vn(p*13.-vec2(t*.9,t*.7))-.5)*.18*uf.y;
+ float d1=length(p-lc*asp)/r+wob;float d2=length(p-tc*asp)/(r*.72)+wob*1.3;
+ float m1=1.-smoothstep(1.-soft,1.,d1);float m2=(1.-smoothstep(1.-soft,1.,d2))*uf.x;
+ float sh=clamp(m1+m2-m1*m2,0.,1.)*step(.001,ue.y);
+ vec2 fw=vec2(vn(p*3.2+vec2(t*.05,t*.03)),vn(p*3.2+vec2(5.2-t*.04,1.3+t*.045)))-.5;
+ vec2 fw2=vec2(vn(p*9.5+vec2(-t*.09,t*.07)),vn(p*9.5+vec2(2.1+t*.08,7.-t*.06)))-.5;
+ vec2 off=(fw*.022+fw2*.007)*uc.w/asp;vec2 wuv=uv+off;
+ vec2 zuv=mix(wuv,lc+(uv-lc)*(1.-ue.w),sh);
+ vec4 s0=rd(wuv);vec4 acc=vec4(0.);vec2 rb=.018/asp;
+ for(int k=0;k<12;k++){float an=float(k)*.5236;float rr=mod(float(k),2.)>.5?2.1:1.;acc+=rd(wuv+vec2(cos(an),sin(an))*rb*rr);}
+ vec4 sb=(acc+s0*2.)/14.;vec3 cF=sc(sb,bg);
+ vec4 sz=rd(zuv);vec3 cS=sc(sz,bg);vec3 sharp=mix(vec3(lum(cS)),cS,.9);
+ float e=2./W;
+ float hx=lum(sc(rd(zuv+vec2(e,0.)),bg))-lum(sc(rd(zuv-vec2(e,0.)),bg));
+ float hy=lum(sc(rd(zuv+vec2(0.,e)),bg))-lum(sc(rd(zuv-vec2(0.,e)),bg));
+ vec3 nr=normalize(vec3(-hx*1.2,-hy*1.2,1.));vec3 Lt=normalize(vec3(cos(t*.13)*.7,-.5+sin(t*.11)*.35,.8));
+ sharp=sharp*(1.+(dot(nr,Lt)-Lt.z)*.8*ud.x);
+ sharp+=pow(max(dot(reflect(-Lt,nr),vec3(0.,0.,1.)),0.),16.)*.07*ud.x;
+ vec3 wash=mix(cF,bg,ud.w);float pitch=W/max(ua.w,4.);
+ vec2 gq=(px+fw*5.*W/640.)/pitch;vec2 g=fract(gq)-.5;
+ float tone=clamp(length(cF-bg)*1.7,0.,1.);
+ float rad=.4*sqrt(tone)*(.74+.42*vn(floor(gq)*.13+vec2(t*.16,-t*.12)));
+ float aa=.7/pitch;float dm=1.-smoothstep(rad-aa,rad+aa,length(g));
+ vec3 hid=mix(wash,mix(cF,bg,.34),dm);
+ vec2 vq=p*2.6+vec2(t*.035,-t*.028);vq+=vec2(vn(vq*1.7+t*.05),vn(vq*1.7+3.3-t*.04))*1.2;
+ float vl=smoothstep(.35,.85,vn(vq))*(.6+.4*sin(t*.23+vn(p*1.2)*3.));
+ hid=mix(hid,mix(bg,vec3(1.),.35),.4*vl*ud.y);
+ vec3 col=mix(hid,sharp,sh);
+ float m=clamp(mix(smoothstep(.06,.62,sb.a),smoothstep(.12,.82,sz.a),sh),0.,1.);
+ col+=smoothstep(.55,1.,sin((p.x*.55+p.y)*2.8-t*.32))*.04*(1.-col)*(1.-sh);
+ col+=(h21(floor(px)+floor(t*12.)*vec2(.37,.71))-.5)*.022*ud.z;
+ col=clamp(col,0.,1.);
+ gl_FragColor=vec4(mix(bg,col,m),1.);}`;
+const HUES={ember:0,aqua:-180*Math.PI/180,violet:-262*Math.PI/180};
+const PAPER=[0.992,1,0.949],INK=[0.078,0.067,0.063];
+const TW=1151,TH=668;
+const IMG=new Image();
+function makeGL(cv,keep,img=IMG,tw=TW,th=TH){const gl=cv.getContext('webgl',{premultipliedAlpha:false,preserveDrawingBuffer:!!keep,antialias:false});if(!gl)return null;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U={};['ua','ub','uc','ud','ue','uf','utx','uhue'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+ [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ return {draw(o){const W=cv.width,H=cv.height;gl.viewport(0,0,W,H);
+  const A=W/H,T=tw/th;let sx=1,sy=1;if(A>T)sy=T/A;else sx=A/T;const z=o.z||1;sx*=z;sy*=z;
+  const cx=Math.min(Math.max(o.fx??.5,sx/2),1-sx/2),cy=Math.min(Math.max(o.fy??.5,sy/2),1-sy/2);
+  gl.uniform4f(U.utx,sx,sy,sx>=1?.5:cx,sy>=1?.5:cy);
+  gl.uniform4f(U.ua,W,H,o.t,o.dots);gl.uniform4f(U.ub,o.lx,o.ly,o.tx,o.ty);
+  const bg=o.paper||PAPER;gl.uniform4f(U.uc,bg[0],bg[1],bg[2],o.flow??1);
+  gl.uniform4f(U.ud,o.light??1,o.veil??1,o.grain??1,o.haze??.53);gl.uniform4f(U.ue,.30,o.amt,.7,.01);gl.uniform4f(U.uf,.64,.53,o.boost||0,o.key||0);
+  gl.uniform1f(U.uhue,o.hue||0);gl.drawArrays(gl.TRIANGLES,0,6)}}}
+
+function startHero(){
+ const cv=document.getElementById('bloom'),cover=document.getElementById('cover');
+ const R=makeGL(cv,false);if(!R)return;document.getElementById('coverFb').style.display='none';
+ const L={x:.5,y:.5,tx:.5,ty:.5,a:.55,v:0};let mouse=null,last=performance.now(),t0=last,run=true,raf=0;
+ const size=()=>{const r=cover.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cv._css=r.width};
+ new ResizeObserver(size).observe(cover);size();
+ cover.addEventListener('pointermove',e=>{const r=cover.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];document.getElementById('cvHint').style.opacity=0});
+ cover.addEventListener('pointerleave',()=>mouse=null);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frame=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;const t=reduce?4:(now-t0)/1000;
+  const ix=.5+Math.sin(t*.21)*.06+Math.sin(t*.083+1.7)*.04,iy=.5+Math.cos(t*.17)*.05+Math.sin(t*.061+.4)*.03;
+  const tx=mouse?mouse[0]:ix,ty=mouse?mouse[1]:iy,want=mouse?1:.55;
+  const k1=1-Math.exp(-dt*11*1.75),k2=1-Math.exp(-dt*3.2*1.75);const px=L.x,py=L.y;
+  L.x+=(tx-L.x)*k1;L.y+=(ty-L.y)*k1;L.tx+=(L.x-L.tx)*k2;L.ty+=(L.y-L.ty)*k2;
+  L.a+=(want-L.a)*(1-Math.exp(-dt*(want>L.a?6:3)));const vel=dt>0?Math.hypot(L.x-px,L.y-py)/dt:0;L.v+=(Math.min(vel,2)-L.v)*(1-Math.exp(-dt*5));
+  if(cv.width)R.draw({t,dots:(cv._css||1000)/7.4,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),fx:.5,fy:.5});
+  if(run)raf=requestAnimationFrame(frame)};
+ raf=requestAnimationFrame(frame);
+ window.__bloomActive=on=>{if(on&&!run){run=true;last=performance.now();size();raf=requestAnimationFrame(frame)}else if(!on){run=false;cancelAnimationFrame(raf)}};
+ document.addEventListener('visibilitychange',()=>window.__bloomActive(!document.hidden&&grp==='start'&&scrollY<innerHeight));
+ window.__bloomActive(grp==='start'&&scrollY<innerHeight);
+}
+function renderStills(){
+ const cv=document.createElement('canvas');const R=makeGL(cv,true);if(!R)return;const cache={};
+ document.querySelectorAll('img[data-still]').forEach(img=>{const k=img.dataset.still;
+  if(!cache[k]){const [h,p,w,ht,lx,ly,amt,z]=k.split(',');cv.width=+w;cv.height=+ht;const ink=p==='ink';
+   R.draw({t:3.2,dots:+w/7.1,lx:+lx,ly:+ly,tx:+lx-.03,ty:+ly+.02,amt:amt?+amt:.55,boost:0,hue:HUES[h],paper:ink?INK:PAPER,haze:ink?.62:.53,key:ink?1:0,z:z?1/+z:1,fx:.55,fy:.5});
+   cache[k]=cv.toDataURL('image/jpeg',.88)}
+  img.src=cache[k]});
+}
+/* Logo banner: Bloom · Reveal on the orchid image, with the banner's own settings from Figma */
+function startBanner(band,img){
+ const cv=band.querySelector('canvas');
+ const R=makeGL(cv,false,img,1304,462);if(!R)return;band.querySelector('.fb').style.display='none';
+ const L={x:.5,y:.5,tx:.5,ty:.5,a:.55,v:0};let mouse=null,last=performance.now(),t0=last,run=false,raf=0,vis=false;
+ const size=()=>{const r=band.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cv._css=r.width};
+ new ResizeObserver(size).observe(band);size();
+ band.addEventListener('pointermove',e=>{const r=band.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]});
+ band.addEventListener('pointerleave',()=>mouse=null);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frame=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;const t=reduce?4:(now-t0)/1000*.95;
+  const ix=.5+Math.sin(t*.21)*.06+Math.sin(t*.083+1.7)*.04,iy=.5+Math.cos(t*.17)*.05+Math.sin(t*.061+.4)*.03;
+  const tx=mouse?mouse[0]:ix,ty=mouse?mouse[1]:iy,want=mouse?1:.55;
+  const k1=1-Math.exp(-dt*11*1.75),k2=1-Math.exp(-dt*3.2*1.75);const px=L.x,py=L.y;
+  L.x+=(tx-L.x)*k1;L.y+=(ty-L.y)*k1;L.tx+=(L.x-L.tx)*k2;L.ty+=(L.y-L.ty)*k2;
+  L.a+=(want-L.a)*(1-Math.exp(-dt*(want>L.a?6:3)));const vel=dt>0?Math.hypot(L.x-px,L.y-py)/dt:0;L.v+=(Math.min(vel,2)-L.v)*(1-Math.exp(-dt*5));
+  if(cv.width)R.draw({t,dots:(cv._css||1304)*150/1304,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),flow:2.55,light:1.3,veil:0,grain:0,haze:0});
+  if(run)raf=requestAnimationFrame(frame)};
+ const set=()=>{const on=vis&&!document.hidden;if(on&&!run){run=true;last=performance.now();size();raf=requestAnimationFrame(frame)}else if(!on&&run){run=false;cancelAnimationFrame(raf)}};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;set()}).observe(band);
+ document.addEventListener('visibilitychange',set);
+}
+/* Grid carousel artwork: same shader, Figma params (dots 101, layer 4:5) */
+function startLayout(card,img){
+ const cv=card.querySelector('canvas');const R=makeGL(cv,false,img,4,5);if(!R)return;card.querySelector('img').style.visibility='hidden';
+ const L={x:.5,y:.5,tx:.5,ty:.5,a:.55,v:0};let mouse=null,last=0,t=0,run=false,raf=0,vis=false;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;if(w){cv.width=Math.round(w*d);cv.height=Math.round(w*d*1.25)}};
+ new ResizeObserver(size).observe(cv);size();
+ card.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]});
+ card.addEventListener('pointerleave',()=>mouse=null);
+ const frame=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;t=reduce?4:t+dt*.95;
+  const tx=mouse?mouse[0]:.5+Math.sin(t*.21)*.06+Math.sin(t*.083+1.7)*.04,ty=mouse?mouse[1]:.5+Math.cos(t*.17)*.05+Math.sin(t*.061+.4)*.03,want=mouse?1:.55;
+  const k1=1-Math.exp(-dt*11*1.75),k2=1-Math.exp(-dt*3.2*1.75),px=L.x,py=L.y;
+  L.x+=(tx-L.x)*k1;L.y+=(ty-L.y)*k1;L.tx+=(L.x-L.tx)*k2;L.ty+=(L.y-L.ty)*k2;
+  L.a+=(want-L.a)*(1-Math.exp(-dt*(want>L.a?6:3)));const vel=dt>0?Math.hypot(L.x-px,L.y-py)/dt:0;L.v+=(Math.min(vel,2)-L.v)*(1-Math.exp(-dt*5));
+  if(cv.width)R.draw({t,dots:101,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),flow:2.55,light:1.3,veil:0,grain:0,haze:0});
+  if(run)raf=requestAnimationFrame(frame)};
+ const set=()=>{const on=vis&&!document.hidden;if(on&&!run){run=true;last=performance.now();raf=requestAnimationFrame(frame)}else if(!on&&run){run=false;cancelAnimationFrame(raf)}};
+ new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;set()}).observe(card);
+ document.addEventListener('visibilitychange',set);
+}
+/* Pictures load when the carousel comes near; each card starts its shader the first time it is seen */
+{const near=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;near.disconnect();
+ const seen=new IntersectionObserver(xs=>xs.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);const im=e.target.querySelector('img'),go=()=>{try{startLayout(e.target,im)}catch(err){console.warn('Layout fallback',err)}};im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true})}));
+ document.querySelectorAll('.lcd').forEach(c=>{const im=c.querySelector('img');im.src=`layout-${im.dataset.lay}.jpg`;seen.observe(c)})},{rootMargin:'600px'});near.observe(document.getElementById('lc'))}
+document.querySelectorAll('[data-banner]').forEach(band=>{const B=new Image();B.onload=()=>{try{startBanner(band,B)}catch(err){console.warn('Banner fallback',err)}};B.src='banner-'+band.dataset.banner+'.jpg';});
+IMG.onload=()=>{try{startHero()}catch(err){console.warn('Bloom hero fallback',err)}try{renderStills()}catch(err){console.warn('Stills failed',err)}};
+IMG.src='flower.jpg';
+
+show();
+}
+</script>
+</body>
+</html>
