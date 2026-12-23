@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@700&text=ScalixAI&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,400&family=Spline+Sans:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,400&family=Fustat:wght@700&family=Spline+Sans:wght@500&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#F4F4F2;--side:#F8F8F6;--panel:#EAEAE7;--panel2:#E2E2DF;--line:#E0E0DC;--ink:#111111;--mute:#5C5C5C;--faint:#9A9A96;--ember:#E2471F;--deep:#B5340F;--aqua:#85CED1;--violet:#8B53FE;--sand:#D9D2C0;--stone:#5E5650;--paper:#FDFEF8;--k:#141110}
 *{box-sizing:border-box;min-width:0}
@@ -21,10 +21,19 @@ a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 [class^="ri-"],[class*=" ri-"]{line-height:1;font-style:normal}
-.wm{font-family:"Spline Sans","Public Sans",sans-serif;font-weight:500;letter-spacing:-.042em;line-height:1;white-space:nowrap}
+/* Logo concept: sizes and wordmark come from html[data-logo] */
+:root{--sw:1.25em;--sh:1.25em;--gap:.176em;--ws:1em;--wf:"Fustat","Public Sans",sans-serif;--ww:700;--wt:-.0294em}
+[data-logo="2"]{--sw:1.595em;--sh:.912em;--gap:.21em;--wf:"Spline Sans","Public Sans",sans-serif;--ww:500;--wt:-.02em}
+[data-logo="3"]{--sw:1.006em;--sh:1.113em;--gap:.373em;--ws:1.2em;--wt:-.027em}
+[data-logo="4"]{--sw:1.067em;--sh:1.045em;--gap:.3em;--ws:1.2em;--wt:0}
+[data-logo="3"],[data-logo="4"]{--wf:"Bebas Neue","Public Sans",sans-serif;--ww:400}
+.wm{font-family:var(--wf);font-weight:var(--ww);letter-spacing:var(--wt);line-height:1;white-space:nowrap}
 .wm i{font-style:normal;opacity:.64}
-.lk{display:inline-flex;align-items:center;gap:.21em;line-height:1}
-.lk svg{width:1.19em;height:1.19em;flex:none}
+.lk{display:inline-flex;align-items:center;gap:0;line-height:1}
+.lk svg{width:var(--sw);height:var(--sh);margin-right:var(--gap);flex:none}
+.lk .wm{font-size:var(--ws)}
+[data-logo] .lk .wm{line-height:.7}
+[data-logo="3"] .lk .wm,[data-logo="4"] .lk .wm{position:relative;top:.05em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Hover motion */
 :root{--arrive:cubic-bezier(0,.01,.38,.95);--glide:cubic-bezier(.77,0,.175,1)}
@@ -46,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 0 18px}
 .sb-top{display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px}
 .sb-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.sb-brand svg{width:30px;height:30px}
+.sb-brand svg{width:30px;height:30px;--symc:var(--night,#141110)}
 .sb-brand b{display:block;font-weight:500;font-size:15px;line-height:1.2}
 .sb-brand small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
 .sb-search{display:flex;align-items:center;gap:10px;margin:22px 12px 14px;padding:7px 8px;border-radius:8px;color:var(--mute)}
@@ -66,7 +75,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sub button.on{font-weight:500}
 .nav li.hide{display:none}
 .nohit{font-size:13px;color:var(--mute);padding:4px 20px}
-.sb-foot{margin-top:auto;padding:18px 20px 0;font-size:13px;color:var(--mute)}
+.sb-foot{margin-top:auto;padding:18px 8px 0}
+.lcon{position:relative;display:flex;background:#E7E7E5;border-radius:6px;padding:4px}
+.lcon button{all:unset;cursor:pointer;position:relative;flex:1 1 0;min-width:0;height:30px;display:grid;place-items:center;border-radius:4px}
+.lcon button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.lcon img{display:block}
+.lcon .pill{position:absolute;left:0;top:4px;width:0;height:30px;border-radius:4px;background:#FFFDF7;box-shadow:0 1px 2px #00000014;transition:transform .45s var(--arrive),width .45s var(--arrive)}
+@media(max-width:900px){.lcon button,.lcon .pill{height:40px}}
 .mtop{display:none}
 @media(max-width:900px){
  .app{grid-template-columns:minmax(0,1fr)}
@@ -84,7 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <label class="sb-search"><i class="ri-search-line" aria-hidden="true" style="font-size:16px"></i><input id="q" type="search" placeholder="Search" aria-label="Search the guide" autocomplete="off"></label>
   <ul class="nav" id="nav"></ul>
   <p class="nohit" id="nohit" hidden>No chapter mentions that.</p>
-  <div class="sb-foot">Updated Dec 21, 2026</div>
+  <div class="sb-foot"><div class="lcon" id="lcon" role="group" aria-label="Logo concept"><span class="pill" aria-hidden="true"></span><button aria-pressed="true" data-c="1" aria-label="Logo concept 1: Ribbon"><img src="concept-1.svg" width="18" height="18" alt=""></button><button aria-pressed="false" data-c="2" aria-label="Logo concept 2: Waves"><img src="concept-2.svg" width="17.28" height="9.8743" alt=""></button><button aria-pressed="false" data-c="3" aria-label="Logo concept 3: Blocks"><img src="concept-3.svg" width="18" height="18" alt=""></button><button aria-pressed="false" data-c="4" aria-label="Logo concept 4: Tiles"><img src="concept-4.svg" width="18.364" height="18" alt=""></button></div></div>
 </aside>
 
 <div>
@@ -101,6 +116,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .body{padding:0 40px 160px}
 @media(max-width:700px){.body{padding:0 18px 120px}.band{padding:0 16px}}
 .sec{padding-top:110px}
+.sec[hidden]{display:none}
 .sec+.sec{margin-top:110px;border-top:1px solid var(--line)}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-bottom:72px}
 .sh h2{font-size:28px;line-height:1.15;letter-spacing:-.03em;font-weight:500}
@@ -194,7 +210,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cons .lk{position:relative;font-size:clamp(48px,9vw,132px)}
 .cons .lk>*{position:relative}
 .cons .lk::before,.cons .lk::after{content:"";position:absolute;left:-100vw;right:-100vw;border-top:1px dashed #c4c4c0}
-.cons .lk::before{top:-.095em}.cons .lk::after{bottom:-.095em}
+.cons .lk::before{top:.105em}.cons .lk::after{bottom:.105em}
+[data-logo] .cons .lk::before{top:0}[data-logo] .cons .lk::after{bottom:0}
 .cons .lk>svg::before{content:none}
 .cons .v{position:absolute;top:-100vh;bottom:-100vh;border-left:1px dashed #c4c4c0}
 .logos .pn{display:grid;place-items:center}
@@ -204,12 +221,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logos .sm .lk{font-size:clamp(34px,4vw,60px)}
 .pn[data-mode=black]{--symc:#111;color:#111}
 .pn[data-mode=white]{background:#1d1a18;--symc:#FDFEF8;color:#FDFEF8}
-.pn[data-mode=color]{--symc:#FF4B14;color:#111}
+.pn[data-mode=color]{--symc:var(--brand,#FF4B14);color:#111}
+/* Waves palette: Teal on light, Mint on dark */
+[data-logo="2"]{--brand:#0A7C78;--night:#0B1215}
+[data-logo="2"] :is(.cv-logo,.cons .lk,.pn[data-mode=color]){color:#0B1215}
+[data-logo="2"] :is(.cv-logo,.cons,.pn[data-mode=color]) .wm i{opacity:1;color:#0A7C78}
+[data-logo="2"] .pn[data-mode=white]{background:#0B1215;--symc:#F2F6F5;color:#F2F6F5}
+[data-logo="2"] :is(.fb,.lcd img){filter:hue-rotate(170deg)}
+[data-logo="2"] .av{background:#0B1215;--symc:#34E0D2}
 .cs-pn{display:grid;place-items:center}
 .csbox{position:relative;padding:var(--x);outline:1px dashed #E88AA0;font-size:var(--f)}
 .csbox{display:flex}
 .csbox .lk{font-size:1em}
-.csbox>.lk>svg{margin:-.099em 0}
+.csbox>.lk>svg{margin:-.105em var(--gap) -.105em 0}
+[data-logo] .csbox{--x:calc(var(--sh)/2)!important}
+[data-logo] .csbox>.lk>svg{margin-block:0}
+[data-logo] .csbox>svg{width:var(--sw)!important;height:var(--sh)!important;margin:0}
 .csbox>svg{margin:-.083em -.026em -.083em -.005em}
 .csbox>.wm{text-box:trim-both cap alphabetic}
 .csbox .cm{position:absolute;width:var(--x);height:var(--x);display:grid;place-items:center;background:rgb(232 138 160/.12);outline:1px solid rgb(232 138 160/.45)}
@@ -227,10 +254,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="body">
     <section class="sec" id="logo-over" data-sub="Overview">
       <span class="label">Overview</span>
-      <p class="stmt rv">The Scalix logo is a ribbon symbol and a wordmark, drawn as one pair. Use the primary logo first, keep half a symbol of clear space around it, and never redraw, stretch or rotate it.</p>
+      <p class="stmt rv">The Scalix logo is <span data-lt="name">a ribbon symbol</span> and a wordmark, drawn as one pair. Use the primary logo first, keep half a symbol of clear space around it, and never redraw, stretch or rotate it.</p>
     </section>
     <section class="sec" id="logo-construction" data-sub="Construction">
-      <div class="sh rv"><h2>Construction</h2><p>The ribbon symbol and the wordmark are drawn to share one height: the symbol spans from the top of the “l” to the baseline, so the pair locks together at every size. Use the files provided; never redraw or retype either part.</p></div>
+      <div class="sh rv"><h2>Construction</h2><p><span data-lt="cons">The ribbon symbol stands a little taller than the wordmark, above and below, so the pair locks together at every size.</span> Use the files provided; never redraw or retype either part.</p></div>
       <div class="pn cons"><div class="lk" id="consLk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div></div>
     </section>
     <section class="sec" id="logo-logos" data-sub="Logos">
@@ -254,7 +281,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </section>
     <section class="sec" id="logo-colors" data-sub="Logo colors">
-      <div class="sh rv"><h2>Logo colors</h2><p>The symbol and “AI” are orange, #FF4B14, on Snow, Mist, Night and Slate; “Scalix” is Night on the light grounds and Snow on the dark ones. On Rust and Mint the whole logo goes one colour: Snow on Rust, Night on Mint.</p></div>
+      <div class="sh rv"><h2>Logo colors</h2><p data-pt="lcol">The symbol and “AI” are orange, #FF4B14, on Snow, Mist, Night and Slate; “Scalix” is Night on the light grounds and Snow on the dark ones. On Rust and Mint the whole logo goes one colour: Snow on Rust, Night on Mint.</p></div>
       <div class="lcol" id="lcol"></div>
     </section>
   </div>
@@ -304,19 +331,19 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="body">
     <section class="sec" id="col-over" data-sub="Overview">
       <span class="label">Overview</span>
-      <p class="stmt rv">Six colours, used unevenly. Snow and Mist are the ground, Night carries headlines and dark slides, Slate sets body text, Rust stays a small field, and Mint is the one bright accent.</p>
+      <p data-pt="over" class="stmt rv">Six colours, used unevenly. Snow and Mist are the ground, Night carries headlines and dark slides, Slate sets body text, Rust stays a small field, and Mint is the one bright accent.</p>
     </section>
     <section class="sec" id="col-pal" data-sub="Palette">
-      <div class="sh rv"><h2>Palette</h2><p>Six colours. Rust is the deep brand colour, used for “AI” on Sand; the logo itself is orange, #FF4B14. Snow and Mist are the light grounds, Night is for dark slides and type, Slate is body text on Sand, and Mint is the one bright accent. Switch between HEX, RGB and CMYK, and click a tile to copy its value.</p></div>
+      <div class="sh rv"><h2>Palette</h2><p data-pt="pal">Six colours. Rust is the deep brand colour, used for “AI” on Sand; the logo itself is orange, #FF4B14. Snow and Mist are the light grounds, Night is for dark slides and type, Slate is body text on Sand, and Mint is the one bright accent. Switch between HEX, RGB and CMYK, and click a tile to copy its value.</p></div>
       <div class="fmtbar"><div class="fsw" id="fsw" role="group" aria-label="Colour format"><span class="pill" aria-hidden="true"></span><button aria-pressed="true" data-f="hex">HEX</button><button aria-pressed="false" data-f="rgb">RGB</button><button aria-pressed="false" data-f="cmyk">CMYK</button></div></div>
       <div class="bento" id="bento"></div>
     </section>
     <section class="sec" id="col-prop" data-sub="Proportion">
-      <div class="sh rv"><h2>Proportion</h2><p>Most of any piece is Snow or Mist, with Night for type and dark slides. Rust is a small field: “AI” on Sand, one figure. Mint is the loudest colour, so use it least: one accent per piece, never as a large ground.</p></div>
+      <div class="sh rv"><h2>Proportion</h2><p data-pt="prop">Most of any piece is Snow or Mist, with Night for type and dark slides. Rust is a small field: “AI” on Sand, one figure. Mint is the loudest colour, so use it least: one accent per piece, never as a large ground.</p></div>
       <div class="prop" id="prop"></div>
     </section>
     <section class="sec" id="col-combo" data-sub="Combinations">
-      <div class="sh rv"><h2>Combinations</h2><p>Every pair here is checked for contrast; the ratio under each circle is worked out from the colour values. Rust, Slate and Night read on Snow and Mist. Snow, Mist and Mint read on Night. Rust on Mist and Mint on Slate are for large sizes only. Rust and Mint never sit on each other.</p></div>
+      <div class="sh rv"><h2>Combinations</h2><p data-pt="combo">Every pair here is checked for contrast; the ratio under each circle is worked out from the colour values. Rust, Slate and Night read on Snow and Mist. Snow, Mist and Mint read on Night. Rust on Mist and Mint on Slate are for large sizes only. Rust and Mint never sit on each other.</p></div>
       <div class="circ" id="circ"></div>
     </section>
   </div>
@@ -366,6 +393,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hier small{font-size:13px;color:var(--mute);line-height:1.5}
 .hier small b{display:block;color:var(--ink);font-weight:500;font-size:14px}
 @media(max-width:640px){.hier .row{grid-template-columns:minmax(0,1fr);gap:8px}}
+.tyf{position:relative;height:100vh;height:100svh;margin-top:72px;border-radius:14px;overflow:hidden;container-type:inline-size;background:var(--panel)}
+.tyf img{display:block;width:100%;height:100%;object-fit:cover}
+.tyf p{position:absolute;left:0;right:0;top:54%;transform:translateY(-100%);text-align:center;font-size:13cqw;font-weight:600;line-height:.9;letter-spacing:-.05em;color:#1F1200;white-space:nowrap}
 </style>
 <article class="page" id="p-typography" data-title="Typography">
   <header class="band lband" data-banner="typography"><img class="fb" src="banner-typography.jpg" alt=""><canvas aria-hidden="true"></canvas><div class="shade"></div><h1>Typography</h1></header>
@@ -373,6 +403,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <section class="sec" id="ty-over" data-sub="Overview">
       <span class="label">Overview</span>
       <p class="stmt rv">Everything we write is set in Public Sans, in three weights. Headlines run large and tight, body text stays calm and easy to read, and everything is in sentence case.</p>
+      <div class="tyf"><img src="type-sunset.jpg" width="2400" height="1920" loading="lazy" alt="Wind turbines on a dark ridge under an orange sunset sky"><p>Public Sans.</p></div>
     </section>
     <section class="sec" id="ty-face" data-sub="Typeface">
       <div class="sh rv"><h2>Typeface</h2><p>One family does all the work. Public Sans is plain, open and a little technical, the way a senior operator talks: the verdict first, the numbers next, no hype. It is free on Google Fonts. We use three weights; the wordmark is the only place another face appears, and that is artwork, not type.</p></div>
@@ -423,6 +454,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lcd .sy{left:calc(40*var(--u));top:calc(40*var(--u));width:calc(58*var(--u));height:calc(58*var(--u))}
 .lcd .bw{left:calc(40*var(--u));top:calc(764*var(--u));font:700 calc(140*var(--u))/1 Fustat,"Public Sans",sans-serif;letter-spacing:-.0338em;color:#312D2D;white-space:nowrap}
 .lcd .bw i{font-style:normal;opacity:.8}
+[data-logo] .lcd .bw{font-family:var(--wf);font-weight:var(--ww);letter-spacing:var(--wt)}
+[data-logo="3"] .lcd .bw,[data-logo="4"] .lcd .bw{font-size:calc(200*var(--u));line-height:.7}
 .lcd .half{left:0;right:0;top:calc(505*var(--u));bottom:0;background:#FDFFF4;border:1px solid rgb(91 92 99/.6)}
 .lcd .pnl{right:0;top:0;bottom:0;width:calc(1176*var(--u));background:#FDFFF4;border-left:1px solid rgb(24 24 26/.5)}
 .lcd .pnl.c{width:calc(950*var(--u));border:1px solid rgb(24 24 26/.5)}
@@ -542,35 +575,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- 07 APPLICATIONS -->
 <style>
 .mos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.mos .pn{display:grid;place-items:center;padding:clamp(18px,3vw,40px)}
-.mos .w{grid-column:span 6;height:clamp(380px,46vw,640px)}
-.mos .h{grid-column:span 3;height:clamp(320px,32vw,460px)}
-.mos .t{grid-column:span 2;height:clamp(320px,32vw,460px)}
-@media(max-width:760px){.mos .h,.mos .t{grid-column:span 6}}
-.site{width:100%;max-width:1060px;background:#FDFEF8;color:#141110;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -28px rgb(0 0 0/.4);container-type:inline-size}
-.site .bar{display:flex;gap:5px;padding:9px 12px;background:#E6E4DC}
-.site .bar i{width:9px;height:9px;border-radius:50%;background:#CFC9B8}
-.site .nv{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:2.4cqw 4cqw;font-size:1.3cqw}
-.site .nv .lk{font-size:1.9cqw}
-.site .nv div{display:flex;gap:2.4cqw;align-items:center;color:#5E5650}
-.site .nv b{background:#141110;color:#EEEADB;font-weight:500;padding:.8cqw 1.4cqw;border-radius:.5cqw}
-.site .hb{display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:0 4cqw 4cqw;position:relative;min-height:36cqw}
-.site .hb img{position:absolute;right:0;top:-6cqw;width:62%;height:calc(100% + 6cqw);object-fit:cover}
-.site .hb h4{position:relative;font-size:5cqw;line-height:1;letter-spacing:-.05em;font-weight:600}
-.site .hb p{position:relative;font-size:1.35cqw;color:#5E5650;margin:1.6cqw 0 0;max-width:30ch}
-.site .hb .ct{position:relative;display:inline-block;margin-top:2cqw;background:#E2471F;color:#fff;font-size:1.3cqw;padding:1cqw 1.6cqw;border-radius:.5cqw}
+.mos img{display:block;width:100%;height:auto;object-fit:cover;border-radius:14px;background:var(--panel)}
+.mos .w{grid-column:span 6;aspect-ratio:2600/1650}
+.mos .h{grid-column:span 3;aspect-ratio:1260/1280}
+.mos .t{grid-column:span 2;aspect-ratio:813/1280}
 .post{position:relative;container-type:inline-size;overflow:hidden;box-shadow:0 24px 50px -28px rgb(0 0 0/.45);background:#FDFEF8}
 .post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .post .in{position:absolute;inset:7cqw;display:flex;flex-direction:column;justify-content:space-between}
 .post .lk{font-size:5.6cqw}
 .post h4{font-weight:600;letter-spacing:-.05em;line-height:1}
-.badge{height:88%;aspect-ratio:85/125;background:#FDFEF8;color:#141110;border-radius:10px;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 24px 50px -28px rgb(0 0 0/.45)}
-.badge::before{content:"";position:absolute;top:5cqw;left:50%;translate:-50% 0;width:22cqw;height:4cqw;border-radius:9cqw;background:#E6E4DC;z-index:2}
-.badge img{position:absolute;inset:auto 0 0 0;height:50%;width:100%;object-fit:cover}
-.badge .in{position:absolute;inset:16cqw 9cqw auto;display:grid;gap:3cqw}
-.badge small{font-size:5cqw;color:#5E5650}
-.badge b{font-size:12cqw;line-height:1;letter-spacing:-.05em;font-weight:600}
-.badge .lk{position:absolute;left:9cqw;bottom:7cqw;font-size:7cqw;z-index:2}
 .soc{height:clamp(420px,44vw,560px);display:block!important;position:relative}
 .prof{position:absolute;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -26px rgb(0 0 0/.35);font-size:14px;color:#111}
 .prof .cv{height:96px;overflow:hidden}
@@ -615,37 +628,26 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="stmt rv">The applications show the logo, colour, type and the flower working together. Each piece uses the cover layout or one of its variations, and nothing else.</p>
     </section>
     <section class="sec" id="ap-use" data-sub="In use">
-      <div class="sh rv"><h2>In use</h2><p>The flower carries most pieces, and the logo sits on a calm patch of haze or Night. Copy, names and figures in these mock-ups are sample content.</p></div>
+      <div class="sh rv"><h2>In use</h2><p>The brand on real things, from signs and clothing to stationery and packaging. The logo always has room, orange leads, and Night and Snow stay calm around it. Names and small text in these mock-ups are sample content.</p></div>
       <div class="mos">
-        <div class="pn w" style="background:#DCDCD8"><div class="site">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="nv"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><div><span>Services</span><span>Case studies</span><span>Pricing</span><b>Book a call</b></div></div>
-          <div class="hb"><img data-still="ember,paper,900,560,.5,.45,.8" alt=""><div><h4>Pipeline,<br><span style="opacity:.55">not impressions.</span></h4><p>Google Ads and LinkedIn Ads for B2B teams, measured against pipeline and closed revenue.</p><span class="ct">Book a call</span></div></div>
-        </div><span class="cap">Website</span></div>
-        <div class="pn h"><div class="post" style="width:92%;aspect-ratio:16/9;border-radius:6px">
-          <img data-still="ember,paper,1280,720,.62,.45,.9" alt="">
-          <div class="in"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:7.5cqw">Growth plan<br><span style="opacity:.5">Q1 2027</span></h4></div>
-        </div><span class="cap">Deck cover</span></div>
-        <div class="pn h" style="background:#DCDCD8"><div class="badge">
-          <img data-still="violet,paper,500,400,.5,.35,.9" alt="">
-          <div class="in"><small>Speaker</small><b>Your name</b><small>Scalix AI · Founder</small></div>
-          <div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div>
-        </div><span class="cap">Event badge</span></div>
-        <div class="pn t"><div class="post" style="height:88%;aspect-ratio:2/3">
-          <img data-still="ember,paper,600,900,.5,.4,.75" alt="">
-          <div class="in"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:11cqw">Every click<br>accounted for.</h4></div>
-        </div><span class="cap">Poster</span></div>
-        <div class="pn t" style="background:#DCDCD8"><div class="post" style="height:88%;aspect-ratio:2/3">
-          <img data-still="aqua,paper,600,900,.5,.4,.75" alt="">
-          <div class="in"><div class="lk"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:12cqw">$1.44M<br><span style="font-size:5cqw;letter-spacing:0;font-weight:400;opacity:.7">pipeline from LinkedIn Ads</span></h4></div>
-        </div><span class="cap">Case study poster</span></div>
-        <div class="pn t"><div class="post" style="height:88%;aspect-ratio:1/3">
-          <img data-still="violet,paper,300,900,.5,.3,.6" alt="">
-          <div class="in"><svg viewBox="0 0 38 38" style="width:14cqw;height:14cqw"><use href="#sym"/></svg><h4 style="font-size:15cqw">Nine years inside Google.</h4></div>
-        </div><span class="cap">Display ad</span></div>
+        <img class="w" src="use-banner.jpg" loading="lazy" alt="Orange gradient banner with the Scalix AI logo hanging in a white stone archway">
+        <img class="h" src="use-tshirt.jpg" loading="lazy" alt="Person seen from behind in a cream T-shirt with the Scalix AI logo">
+        <img class="h" src="use-caps.jpg" loading="lazy" alt="Orange cap with the Scalix AI logo on a pile of dark caps">
+        <img class="h" src="use-boxes.jpg" loading="lazy" alt="Long cream, rust and black boxes with the Scalix AI logo">
+        <img class="h" src="use-badge.jpg" loading="lazy" alt="Event badge with a black and white flower on an orange lanyard">
+        <img class="t" src="use-envelope.jpg" loading="lazy" alt="Orange envelope with a large Scalix AI wordmark">
+        <img class="t" src="use-bag.jpg" loading="lazy" alt="White paper bag with the ribbon symbol on an orange door">
+        <img class="t" src="use-folder.jpg" loading="lazy" alt="Notebook with a black, orange and cream gradient cover held at the side">
+        <img class="w" src="use-posters.jpg" loading="lazy" alt="Three posters on a brick wall: Built to Scale, a flower, and Every Click Should Count">
+        <img class="h" src="use-stickers.jpg" loading="lazy" alt="Violet and orange symbol stickers on a laptop">
+        <img class="h" src="use-letterhead.jpg" loading="lazy" alt="Letterhead in a black presentation box beside a rust cover">
+        <img class="t" src="use-books.jpg" loading="lazy" alt="Dark and orange book spines with the symbol and wordmark">
+        <img class="t" src="use-billboard.jpg" loading="lazy" alt="Desert billboard with a flower above the Scalix AI wordmark">
+        <img class="t" src="use-cartons.jpg" loading="lazy" alt="Cardboard boxes with the Scalix AI logo on an orange trolley">
       </div>
     </section>
-    <section class="sec" id="ap-soc" data-sub="Social media">
+    <!-- Hidden for now: remove "hidden" to show this section again -->
+    <section class="sec" id="ap-soc" data-sub="Social media" hidden>
       <div class="sh rv"><h2>Social media</h2><p>The profile picture is the orange symbol on Night on every network. Banners use the cover layout with the flower to the right, clear of the avatar. Posts lead with one number or one line, and the flower changes with the channel being talked about.</p></div>
       <div class="pn soc">
         <div class="prof" style="left:8%;top:12%;width:min(54%,560px)"><div class="cv"><img data-still="ember,paper,1200,220,.72,.45,.9" alt=""></div><div class="av"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></div><div class="bd"><b>Scalix AI</b><p>Google Ads, LinkedIn Ads and MCP for B2B teams. Measured against pipeline, not clicks.</p><span class="m">Advertising services · 2,400 followers</span><div class="btns"><span>+ Follow</span><span>Message</span></div></div></div>
@@ -665,7 +667,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="pn" style="height:clamp(420px,40vw,560px);display:grid;place-items:center"><div class="phone"><div class="post"><img data-still="violet,paper,450,950,.5,.38,.85" alt=""><div class="in"><div class="lk" style="font-size:8cqw"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></div><h4 style="font-size:13cqw">The engine<br><span style="opacity:.5">is live.</span></h4></div></div></div><span class="cap">Story</span></div>
       </div>
     </section>
-    <section class="sec" id="ap-sig" data-sub="Email signature">
+    <!-- Hidden for now: remove "hidden" to show this section again -->
+    <section class="sec" id="ap-sig" data-sub="Email signature" hidden>
       <div class="sh rv"><h2>Email signature</h2><p>One signature for everyone. Copy it, paste it into Gmail, Outlook or Apple Mail, and change the name, role and contact details. No banners, quotes or social icons.</p></div>
       <div class="pn" style="padding:clamp(24px,6vw,90px) 18px;display:grid;place-items:center"><div class="mail">
         <div class="hd"><i></i><i></i><i></i></div>
@@ -698,14 +701,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <article class="page" id="p-resources" data-title="Resources">
   <div class="body">
     <div class="rhead"><h1>Resources</h1><button class="rbtn" data-copy="md"><i class="ri-download-2-line" aria-hidden="true"></i> Copy brand file</button></div>
-    <section class="sec" id="re-over" data-sub="Overview">
-      <span class="label">Overview</span>
-      <p class="stmt rv">Everything you need to use the brand in one place: the logo, the symbol, the colour tokens and a brand file. Click an item to copy it or open its source.</p>
-    </section>
-    <section class="sec" id="re-files" data-sub="Files">
     <ul class="rlist" id="rlist"></ul>
     <p class="label" style="margin-top:18px">This page can’t start downloads, so files copy to your clipboard as code. Outlined print masters live in the Figma file.</p>
-    </section>
   </div>
   <nav class="pager"></nav>
 </article>
@@ -716,19 +713,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <div class="toast" id="toast" role="status"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sym" viewBox="0 0 38 38"><path fill="var(--symc,#FF4B14)" d="M21.2635 3.17042C22.2389 3.12895 23.1878 3.49424 23.8838 4.17908L29.9379 10.1371L36.2215 15.9201C37.3912 16.9967 36.6294 18.9492 35.0399 18.9493H27.2494L31.0865 30.8791C31.5337 32.2696 30.3258 33.6303 28.8921 33.351L20.4453 31.704C20.085 33.3891 18.6315 34.7495 16.7482 34.8297C15.7726 34.8712 14.8234 34.5059 14.1275 33.821L8.07337 27.863L1.23819 20.5387C0.197412 19.4232 0.988407 17.6032 2.51404 17.6031H10.2964L6.92475 7.12064C6.47765 5.73013 7.68584 4.36966 9.11952 4.64916L17.5656 6.29539C17.9261 4.61051 19.3802 3.25056 21.2635 3.17042ZM16.8991 19.0324L20.3378 29.6686C20.4441 29.9973 20.5047 30.3276 20.5244 30.6533L24.2997 31.329C24.6887 31.3986 25.0118 31.0286 24.8903 30.6526L21.1334 19.0324H16.8991ZM3.91714 19.1751C3.30404 19.1753 2.98889 19.9092 3.41103 20.3538L11.0089 28.3567C11.4831 28.8562 12.2073 29.0291 12.8559 28.7974C13.3763 28.6116 13.6552 28.0462 13.486 27.5202L10.8018 19.1751H3.91714ZM13.7115 6.67108C13.3226 6.60145 12.9998 6.97121 13.1213 7.34716L16.4371 17.6031H20.6711L17.6734 8.3311C17.5671 8.00235 17.5065 7.67218 17.4868 7.34647L13.7115 6.67108ZM27.0299 9.54899C26.5325 9.10091 25.8293 8.9619 25.1988 9.18708C24.6542 9.38157 24.3623 9.97325 24.5393 10.5237L26.7436 17.3773H33.9015C34.5411 17.3773 34.8439 16.5885 34.3687 16.1605L27.0299 9.54899Z"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sym" viewBox="0 0 38 38"><path fill="var(--symc,var(--brand,#FF4B14))" d="M21.2635 3.17042C22.2389 3.12895 23.1878 3.49424 23.8838 4.17908L29.9379 10.1371L36.2215 15.9201C37.3912 16.9967 36.6294 18.9492 35.0399 18.9493H27.2494L31.0865 30.8791C31.5337 32.2696 30.3258 33.6303 28.8921 33.351L20.4453 31.704C20.085 33.3891 18.6315 34.7495 16.7482 34.8297C15.7726 34.8712 14.8234 34.5059 14.1275 33.821L8.07337 27.863L1.23819 20.5387C0.197412 19.4232 0.988407 17.6032 2.51404 17.6031H10.2964L6.92475 7.12064C6.47765 5.73013 7.68584 4.36966 9.11952 4.64916L17.5656 6.29539C17.9261 4.61051 19.3802 3.25056 21.2635 3.17042ZM16.8991 19.0324L20.3378 29.6686C20.4441 29.9973 20.5047 30.3276 20.5244 30.6533L24.2997 31.329C24.6887 31.3986 25.0118 31.0286 24.8903 30.6526L21.1334 19.0324H16.8991ZM3.91714 19.1751C3.30404 19.1753 2.98889 19.9092 3.41103 20.3538L11.0089 28.3567C11.4831 28.8562 12.2073 29.0291 12.8559 28.7974C13.3763 28.6116 13.6552 28.0462 13.486 27.5202L10.8018 19.1751H3.91714ZM13.7115 6.67108C13.3226 6.60145 12.9998 6.97121 13.1213 7.34716L16.4371 17.6031H20.6711L17.6734 8.3311C17.5671 8.00235 17.5065 7.67218 17.4868 7.34647L13.7115 6.67108ZM27.0299 9.54899C26.5325 9.10091 25.8293 8.9619 25.1988 9.18708C24.6542 9.38157 24.3623 9.97325 24.5393 10.5237L26.7436 17.3773H33.9015C34.5411 17.3773 34.8439 16.5885 34.3687 16.1605L27.0299 9.54899Z"/></symbol></defs></svg>
 
 <script>
 {
 const SYM=document.querySelector('#sym path').getAttribute('d');
-const COLS=[
+let COLS=[
  {n:'Rust',h:'#B5340F',use:'Deep brand colour. “AI” on Sand.'},
  {n:'Night',h:'#141110',use:'Dark slides and type.'},
  {n:'Slate',h:'#3B3431',use:'Body text on Sand.'},
  {n:'Snow',h:'#F7F4EA',use:'The light ground, and text on Charcoal.'},
  {n:'Mist',h:'#DED8C6',use:'Sand panels.'},
  {n:'Mint',h:'#FF6A3D',use:'The bright accent. “AI” on fabric.'}];
-const C=Object.fromEntries(COLS.map(c=>[c.n,c.h]));
+const COLS1=COLS,COLS2=[
+ {n:'Teal',h:'#0A7C78',use:'“AI” on Paper.'},
+ {n:'Night',h:'#0B1215',use:'Dark slides.'},
+ {n:'Slate',h:'#2B3A3C',use:'Body text on Paper.'},
+ {n:'Snow',h:'#F2F6F5',use:'Text on Ink.'},
+ {n:'Mist',h:'#DCE3E2',use:'Paper panels.'},
+ {n:'Mint',h:'#34E0D2',use:'“AI” on fabric.'}];
+let C;
 const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const cmyk=([r,g,b])=>{const R=r/255,G=g/255,B=b/255,k=1-Math.max(R,G,B);return[R,G,B].map(c=>Math.round((1-c-k)/(1-k)*100)).concat(Math.round(k*100)).join(', ')};
 const lum=h=>{const c=hex2(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
@@ -739,29 +743,47 @@ const copy=async(t,l)=>{try{await navigator.clipboard.writeText(t);toast(l+' cop
 const LK=(sym,wm,f='1em')=>`<span class="lk" style="--symc:${sym};color:${wm};font-size:${f}"><svg viewBox="0 0 38 38"><use href="#sym"/></svg><span class="wm">Scalix<i>AI</i></span></span>`;
 
 /* Logo: construction guides */
-{const lk=document.getElementById('consLk');['0','1.19em','1.4em','100%'].forEach(x=>{const v=document.createElement('span');v.className='v';v.style.left=x==='100%'?'auto':x;if(x==='100%')v.style.right='0';lk.appendChild(v)})}
+{const lk=document.getElementById('consLk');['0','var(--sw)','calc(var(--sw) + var(--gap))','100%'].forEach(x=>{const v=document.createElement('span');v.className='v';v.style.left=x==='100%'?'auto':x;if(x==='100%')v.style.right='0';lk.appendChild(v)})}
 /* Logo tabs */
 document.querySelectorAll('.tabs').forEach(t=>{t.innerHTML=['Color','Black','White'].map((n,i)=>`<button aria-pressed="${i===0}" data-m="${n.toLowerCase()}">${n}</button>`).join('');t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const p=t.closest('.pn');p.dataset.mode=b.dataset.m;p.classList.toggle('dark',b.dataset.m==='white')})});
 /* Logo colours */
 const LC=[['Night','#141110','#FF4B14','#F7F4EA','#FF4B14'],['Slate','#3B3431','#FF4B14','#F7F4EA','#FF4B14'],['Rust','#B5340F','#F7F4EA','#F7F4EA','#F7F4EA'],['Mist','#DED8C6','#FF4B14','#141110','#FF4B14'],['Snow','#F7F4EA','#FF4B14','#141110','#FF4B14'],['Mint','#FF6A3D','#141110','#141110','#141110']];
-document.getElementById('lcol').innerHTML=LC.map(([n,bg,s,w,ai])=>`<div style="background:${bg};--aic:${ai};color:${w}">${LK(s,w)}<small><b>${n}</b> · ${bg}</small></div>`).join('');
+const LC2=[['Night','#0B1215','#34E0D2','#F2F6F5','#34E0D2'],['Slate','#2B3A3C','#34E0D2','#F2F6F5','#34E0D2'],['Teal','#0A7C78','#F2F6F5','#F2F6F5','#F2F6F5'],['Mist','#DCE3E2','#0A7C78','#0B1215','#0A7C78'],['Snow','#F2F6F5','#0A7C78','#0B1215','#0A7C78'],['Mint','#34E0D2','#0B1215','#0B1215','#0B1215']];
 /* Misuse */
 
 /* Colour: bento */
 const FMT={hex:h=>h,rgb:h=>hex2(h).join(', '),cmyk:h=>cmyk(hex2(h))};
 const sw=c=>`<button class="sw" data-hex="${c.h}" style="background:${c.h};color:${onTxt(c.h)}"><b>${c.n}</b><small class="val"><span class="v">${c.h}</span><span class="cp" aria-hidden="true">Copy</span></small></button>`;
-document.getElementById('bento').innerHTML=`<div class="col lead">${sw(COLS[0])}</div><div class="col">${[1,2].map(i=>sw(COLS[i])).join('')}</div><div class="col">${[3,4,5].map(i=>sw(COLS[i])).join('')}</div>`;
 document.getElementById('bento').addEventListener('click',e=>{const b=e.target.closest('[data-hex]');if(b){const v=b.querySelector('.v').textContent;copy(v,v)}});
 const fsw=document.getElementById('fsw');
 const setPill=g=>{const b=g.querySelector('[aria-pressed=true]'),pill=g.querySelector('.pill');if(b.offsetWidth){pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft}px)`}};
 {const ro=new ResizeObserver(es=>es.forEach(e=>setPill(e.target)));document.querySelectorAll('.fsw').forEach(g=>ro.observe(g))}
+/* Everything drawn from the palette; Waves has its own colours */
+const PT={"over": "Six colours, used unevenly. Snow and Mist are the ground, Night carries headlines and dark slides, Slate sets body text, Teal stays a small field, and Mint is the one bright accent.", "pal": "Six colours. Teal is the deep brand colour, used for the symbol and “AI” on light grounds. Snow and Mist are those grounds, Night is for dark slides and type, and Slate is body text. Mint is the one bright accent, and takes over from Teal on dark. Switch between HEX, RGB and CMYK, and click a tile to copy its value.", "prop": "Most of any piece is Snow or Mist, with Night for type and dark slides. Teal is a small field: the symbol, “AI” on Snow, one figure. Mint is the loudest colour, so use it least: one accent per piece, never as a large ground.", "combo": "Every pair here is checked for contrast; the ratio under each circle is worked out from the colour values. Teal, Slate and Night read on Snow and Mist. Snow, Mist and Mint read on Night. Teal on Mist is for large sizes only. Teal and Mint never sit on each other.", "lcol": "On Snow and Mist the symbol and “AI” are Teal, #0A7C78, and “Scalix” is Night. On Night and Slate the symbol and “AI” are Mint, #34E0D2, and “Scalix” is Snow. On Teal and Mint the whole logo goes one colour: Snow on Teal, Night on Mint."},P1={};document.querySelectorAll('[data-pt]').forEach(e=>P1[e.dataset.pt]=e.textContent);
+const paint=alt=>{COLS=alt?COLS2:COLS1;C=Object.fromEntries(COLS.map(c=>[c.n,c.h]));COLS.forEach((c,i)=>document.documentElement.style.setProperty('--p'+i,c.h));
+ document.getElementById('lcol').innerHTML=(alt?LC2:LC).map(([n,bg,s,w,ai])=>`<div style="background:${bg};--aic:${ai};color:${w}">${LK(s,w)}<small><b>${n}</b> · ${bg}</small></div>`).join('');
+ document.getElementById('bento').innerHTML=`<div class="col lead">${sw(COLS[0])}</div><div class="col">${[1,2].map(i=>sw(COLS[i])).join('')}</div><div class="col">${[3,4,5].map(i=>sw(COLS[i])).join('')}</div>`;{const f=fsw.querySelector('[aria-pressed=true]').dataset.f;document.querySelectorAll('#bento .sw').forEach(t=>t.querySelector('.v').textContent=FMT[f](t.dataset.hex))}
+ const PR=[['Snow',40,['Snow']],['Mist',22,['Mist']],['Night',20,['Night']],[COLS[0].n,12,[COLS[0].n]],['Slate, Mint',6,['Slate','Mint']]];document.getElementById('prop').innerHTML=PR.map(([n,p,cs])=>`<div style="flex:${p} 1 0"><div class="bar">${cs.map(c=>`<i style="background:${C[c]}"></i>`).join('')}</div><div><small>${n}</small><b>${p}%</b></div></div>`).join('');
+ const CB=[['Snow',COLS[0].n,'Night'],['Mist',COLS[0].n,'Night'],['Snow','Slate','Slate'],['Mist','Slate','Slate'],['Night','Mint','Snow'],['Night','Mist','Mist'],['Slate','Mint','Snow'],[COLS[0].n,'Snow','Snow'],['Mint','Night','Night'],['Mint','Slate','Slate']];document.getElementById('circ').innerHTML=CB.map(([g,a,b])=>{const r=Math.min(ratio(C[a],C[g]),ratio(C[b],C[g]));const lv=r>=7?'AAA':r>=4.5?'AA':'AA large only';const lab=a===b?`${a} on ${g}`:`${a} and ${b} on ${g}`;return`<figure><div class="c" style="background:${C[g]}"><svg viewBox="0 0 38 38" style="--symc:${C[a]}"><use href="#sym"/></svg>${a===b?'':`<svg viewBox="0 0 38 38" style="--symc:${C[b]}"><use href="#sym"/></svg>`}</div><figcaption>${lab}<span>${r.toFixed(1)}:1 · ${lv}</span></figcaption></figure>`}).join('');
+};
+paint(false);
+/* Logo concept switcher: one choice redraws the logo everywhere. Symbols and lockups from Figma 11152:383 */
+const LOGOS={"2":{"n":"Waves","f":"Spline Sans Medium","vb":[0,0,108.48,61.9887],"d":["M0 60.6698H108.48V61.9887H0V60.6698Z","M0 51.7664C53.2509 61.4933 69.902 55.7231 108.48 48.7989V51.7664C89.5208 53.2503 54.8995 65.6149 0 54.734V51.7664Z","M0 42.699C54.4049 64.2961 76.3317 42.699 108.48 34.2909V38.3301C77.8155 46.7382 52.7563 66.5218 0 46.7382V42.699Z","M0 34.2915C59.8453 62.9778 73.0344 25.3889 108.48 18.135V22.916C79.4641 31.324 58.5265 65.6155 0 39.0726V34.2915Z","M0 24.9555C60.6697 55.6201 68.5832 12.6944 108.48 0V6.26481C82.2668 13.3539 59.3507 61.72 0 31.2203V24.9555Z"],"sw":1.595,"sh":0.912,"gap":0.21,"ws":1,"wt":-0.02,"tw":3.53,"ff":"Spline Sans","fw":500,"art":"a wave symbol","cons":"The wave symbol is wide and low. It stands a little taller than the capital “S” and is centred on it, so the pair locks together at every size."},"3":{"n":"Blocks","f":"Bebas Neue","vb":[5.6019,1.7,73.7946,81.5992],"d":["M30.4365 30.7943H5.6019V61.3052H30.4365V30.7943Z","M54.5635 17.3076H30.4381V37.8849H54.5635V17.3076Z","M54.5635 61.3052H30.4381V71.2389H54.5635V61.3052Z","M79.3965 1.7H54.5619V25.8254H79.3965V1.7Z","M79.3965 47.8186H54.5619V61.3004H79.3965V47.8186Z","M79.3965 76.9129H54.5619V83.2992H79.3965V76.9129Z"],"sw":1.006,"sh":1.113,"gap":0.373,"ws":1.2,"wt":-0.027,"tw":2.55,"ff":"Bebas Neue","fw":400,"art":"a block symbol","cons":"The block symbol stands a little taller than the wordmark’s capitals and is centred on them, so the pair locks together at every size."},"4":{"n":"Tiles","f":"Bebas Neue","vb":[0,0,64,62.7115],"d":["M27.9199 7.13574C26.9171 6.17528 25.5578 5.58405 24.0596 5.58398H22.5557C19.5904 5.58398 17.1865 7.98783 17.1865 10.9531V11.168C17.1865 14.0143 14.8786 16.3223 12.0322 16.3223C9.1861 16.3224 6.87911 18.6295 6.87891 21.4756V23.624C6.87891 24.7464 7.23855 25.7845 7.84766 26.6309H0V0H27.9199V7.13574Z","M27.9199 55.9478C26.9732 56.6864 25.783 57.1274 24.4893 57.1275H22.5557C19.5904 57.1275 17.1865 54.7236 17.1865 51.7583V51.5435C17.1865 48.6971 14.8786 46.3892 12.0322 46.3892C9.1861 46.3891 6.87912 44.082 6.87891 41.2359V39.5171C6.87891 38.1967 7.37585 36.9925 8.19238 36.0806H0V62.7115H27.9199V55.9478Z","M36.0801 7.59473C37.1043 6.36624 38.6456 5.58406 40.3701 5.58398H41.4443C44.4096 5.58398 46.8135 7.98783 46.8135 10.9531V11.168C46.8135 14.0143 49.1214 16.3223 51.9678 16.3223C54.8139 16.3224 57.1209 18.6295 57.1211 21.4756V23.1943C57.1211 24.5147 56.6242 25.719 55.8076 26.6309H64V0H36.0801V7.59473Z","M36.0801 56.2515C36.9471 56.8056 37.9768 57.1274 39.082 57.1275H41.4443C44.4096 57.1275 46.8135 54.7236 46.8135 51.7583V51.5435C46.8135 48.6971 49.1214 46.3892 51.9678 46.3892C54.8139 46.3891 57.1209 44.082 57.1211 41.2359V39.0874C57.1211 37.9651 56.7614 36.927 56.1523 36.0806H64V62.7115H36.0801V56.2515Z"],"sw":1.067,"sh":1.045,"gap":0.3,"ws":1.2,"wt":0,"tw":2.74,"ff":"Bebas Neue","fw":400,"art":"a tile symbol","cons":"The tile symbol stands a little taller than the wordmark’s capitals and is centred on them, so the pair locks together at every size."}};
+let LG=null;const BR=()=>COLS===COLS2?C.Teal:'#FF4B14';
+const symSvg=c=>`<svg xmlns="http://www.w3.org/2000/svg" width="${LG.vb[2]}" height="${LG.vb[3]}" viewBox="${LG.vb.join(' ')}" fill="none">${LG.d.map(d=>`<path d="${d}" fill="${c}"/>`).join('')}</svg>`;
+const lockSvg=()=>{const e=38/LG.sh,k=38/LG.vb[3],fs=LG.ws*e,x=(LG.sw+LG.gap)*e,n=v=>+v.toFixed(2);return`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(x+LG.tw*fs)}" height="38" viewBox="0 0 ${Math.ceil(x+LG.tw*fs)} 38" fill="none"><g transform="scale(${k.toFixed(4)}) translate(${-LG.vb[0]} ${-LG.vb[1]})" fill="${BR()}">${LG.d.map(d=>`<path d="${d}"/>`).join('')}</g><text x="${n(x)}" y="${n(19+.35*fs)}" font-family="${LG.ff}, sans-serif" font-weight="${LG.fw}" font-size="${n(fs)}" letter-spacing="${n(LG.wt*fs)}" fill="${C.Night}">Scalix<tspan ${COLS===COLS2?`fill="${C.Teal}"`:'fill-opacity=".64"'}>AI</tspan></text></svg>`};
+{const L=document.getElementById('lcon'),S=document.getElementById('sym'),S1=S.innerHTML,T={};
+document.querySelectorAll('[data-lt]').forEach(e=>T[e.dataset.lt]=e.textContent);
+new ResizeObserver(()=>setPill(L)).observe(L);
+const setLogo=c=>{LG=LOGOS[c]||null;paint(c==='2');document.querySelectorAll('[data-pt]').forEach(e=>e.textContent=c==='2'?PT[e.dataset.pt]:P1[e.dataset.pt]);const H=document.documentElement;LG?H.dataset.logo=c:delete H.dataset.logo;
+ S.setAttribute('viewBox',LG?LG.vb.join(' '):'0 0 38 38');S.innerHTML=LG?LG.d.map(d=>`<path fill="var(--symc,var(--brand,#FF4B14))" d="${d}"/>`).join(''):S1;
+ const vb=LG?`0 0 ${(38*LG.vb[2]/LG.vb[3]).toFixed(3)} 38`:'0 0 38 38';document.querySelectorAll('use[href="#sym"]').forEach(u=>u.parentNode.setAttribute('viewBox',vb));
+ document.querySelector('[data-lt=name]').textContent=LG?LG.art:T.name;document.querySelector('[data-lt=cons]').textContent=LG?LG.cons:T.cons;
+ const w=[...document.querySelectorAll('#rlist a')].find(a=>/wordmark only/.test(a.textContent)),ff=LG?LG.ff:'Fustat';w.href='https://fonts.google.com/specimen/'+ff.replace(' ','+');w.querySelector('.nm').textContent=ff+' · wordmark only'};
+L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setPill(L);setLogo(b.dataset.c)})}
 fsw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fsw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setPill(fsw);document.querySelectorAll('#bento .sw').forEach(t=>t.querySelector('.v').textContent=FMT[b.dataset.f](t.dataset.hex))});
 /* Proportion */
-const PR=[['Snow',40,['Snow']],['Mist',22,['Mist']],['Night',20,['Night']],['Rust',12,['Rust']],['Slate, Mint',6,['Slate','Mint']]];
-document.getElementById('prop').innerHTML=PR.map(([n,p,cs])=>`<div style="flex:${p} 1 0"><div class="bar">${cs.map(c=>`<i style="background:${C[c]}"></i>`).join('')}</div><div><small>${n}</small><b>${p}%</b></div></div>`).join('');
 /* Combinations */
-const CB=[['Snow','Rust','Night'],['Mist','Rust','Night'],['Snow','Slate','Slate'],['Mist','Slate','Slate'],['Night','Mint','Snow'],['Night','Mist','Mist'],['Slate','Mint','Snow'],['Rust','Snow','Snow'],['Mint','Night','Night'],['Mint','Slate','Slate']];
-document.getElementById('circ').innerHTML=CB.map(([g,a,b])=>{const r=Math.min(ratio(C[a],C[g]),ratio(C[b],C[g]));const lv=r>=7?'AAA':r>=4.5?'AA':'AA large only';const lab=a===b?`${a} on ${g}`:`${a} and ${b} on ${g}`;return`<figure><div class="c" style="background:${C[g]}"><svg viewBox="0 0 38 38" style="--symc:${C[a]}"><use href="#sym"/></svg>${a===b?'':`<svg viewBox="0 0 38 38" style="--symc:${C[b]}"><use href="#sym"/></svg>`}</div><figcaption>${lab}<span>${r.toFixed(1)}:1 · ${lv}</span></figcaption></figure>`}).join('');
 
 /* Typography */
 const tt=document.getElementById('ttxt'),ts=document.getElementById('tsize'),tsv=document.getElementById('tsv');
@@ -787,8 +809,8 @@ const HD=(st,sb)=>`<div class="hd" style="${st}">Heading<i>(Pipeline, not impres
 const LS=[
  ['Setup',['The standard margin is 6% of the format’s shortest side, and gutters are a third of the margin. Every format has six columns, from a story to a stage screen.','Generally, the symbol’s height is 1/12 of the shortest side, and the headline spans at least four columns.'],`<div class="lcd t">${IM('setup')}${CO}${SY('#272727')}${BW}</div>`],
  ['Logo',['The symbol sits in the top left corner, on the margin. The wordmark runs large and stands on the bottom margin.','The flower can fill the whole format or only its top half, with plain paper below it.'],`<div class="lcd t">${IM('logo')}<div class="half"></div>${CO}${SY('#272727')}${BW}</div>`],
- ['Photography',['In wide formats the flower fills the left side, edge to edge, with the symbol in its top left corner. Type stays on the paper beside it, inside an even margin.','The headline starts top left and the subheading stands on the bottom margin.'],`<div class="lcd w">${IM('photo')}<div class="pnl">${SQ}${HD('left:calc(93*var(--u));top:calc(92*var(--u));white-space:nowrap','left:calc(93*var(--u));top:calc(796*var(--u))')}</div>${SY('#E2471F')}</div>`],
- ['Centred',['The same layout, centre aligned. The flower and the paper take half each, with the flower running edge to edge.','On the paper side the headline and subheading stack in the middle, centred between the margins. Use it for short messages of one or two lines.'],`<div class="lcd w">${IM('centred')}<div class="pnl c">${SQ}${HD('left:calc(188*var(--u));width:calc(574*var(--u));top:calc(306*var(--u));text-align:center','left:0;right:0;top:calc(581*var(--u));text-align:center')}</div>${SY('#E2471F')}</div>`]];
+ ['Photography',['In wide formats the flower fills the left side, edge to edge, with the symbol in its top left corner. Type stays on the paper beside it, inside an even margin.','The headline starts top left and the subheading stands on the bottom margin.'],`<div class="lcd w">${IM('photo')}<div class="pnl">${SQ}${HD('left:calc(93*var(--u));top:calc(92*var(--u));white-space:nowrap','left:calc(93*var(--u));top:calc(796*var(--u))')}</div>${SY('var(--brand,#E2471F)')}</div>`],
+ ['Centred',['The same layout, centre aligned. The flower and the paper take half each, with the flower running edge to edge.','On the paper side the headline and subheading stack in the middle, centred between the margins. Use it for short messages of one or two lines.'],`<div class="lcd w">${IM('centred')}<div class="pnl c">${SQ}${HD('left:calc(188*var(--u));width:calc(574*var(--u));top:calc(306*var(--u));text-align:center','left:0;right:0;top:calc(581*var(--u));text-align:center')}</div>${SY('var(--brand,#E2471F)')}</div>`]];
 const lc=document.getElementById('lc');
 lc.innerHTML=`<div class="lcv" style="position:relative"><div class="lcw"><div class="lct">${LS.map(([t,ps,art],i)=>`<div class="lcs" role="group" aria-label="${i+1} of ${LS.length}: ${t}"><div class="tx"><h3>${t}</h3>${ps.map(p=>`<p>${p}</p>`).join('')}</div><div class="lcp">${art}</div></div>`).join('')}</div></div><button class="lcb pv" aria-label="Previous layout"><i class="ri-arrow-left-line"></i></button><button class="lcb nx" aria-label="Next layout"><i class="ri-arrow-right-line"></i></button></div><div class="lcn">${LS.map(([t],i)=>`<button aria-label="Go to ${i+1}: ${t}">${i+1}</button>`).join('')}<button class="gt" aria-pressed="true"><i class="ri-layout-column-line" aria-hidden="true"></i><span>Hide grid</span></button></div>`;
 const gt=lc.querySelector('.gt');gt.addEventListener('click',()=>{const off=lc.classList.toggle('nogrid');gt.setAttribute('aria-pressed',String(!off));gt.lastChild.textContent=off?'Show grid':'Hide grid'});
@@ -818,19 +840,19 @@ document.querySelectorAll('.exs').forEach(dragger);
 document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{const x=document.getElementById('exs');x.scrollBy({left:+b.dataset.ex*x.firstElementChild.clientWidth,behavior:'smooth'})}));
 
 /* Resources */
-const svgOf=c=>`<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none"><path d="${SYM}" fill="${c}"/></svg>`;
+const svgOf=c=>LG?symSvg(c):`<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none"><path d="${SYM}" fill="${c}"/></svg>`;
 const PAY={
- lockup:[`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="38" viewBox="0 0 190 38" fill="none"><path d="${SYM}" fill="#FF4B14"/><text x="46" y="30" font-family="Spline Sans, sans-serif" font-weight="500" font-size="32" letter-spacing="-1.36" fill="#141110">Scalix<tspan fill-opacity=".64">AI</tspan></text></svg>`,'Primary logo SVG'],
- sym:[svgOf('#FF4B14'),'Symbol SVG'],symw:[svgOf('#F7F4EA'),'Snow symbol SVG'],
- css:[':root{\n'+COLS.map(c=>`  --scalix-${c.n.toLowerCase().replace(' ','-')}: ${c.h};`).join('\n')+'\n  --scalix-font: "Public Sans", system-ui, sans-serif;\n}','Colour tokens'],
- md:[`# Scalix AI brand\n\nScalix AI runs Google Ads, LinkedIn Ads and MCP for B2B teams, measured against pipeline.\n\n## Colour\n${COLS.map(c=>`- ${c.n} ${c.h}: ${c.use}`).join('\n')}\n- Snow or Mist is the ground, Night for type and dark slides. Rust is the first thing seen but a small field. Mint is one accent per piece, never a large ground.\n\n## Type\n- Public Sans only. Regular 400 body, Medium 500 labels and buttons, SemiBold 600 headlines.\n- Sentence case everywhere. Headlines tight (-4% to -5% tracking). Two-tone headlines: second line at 50-60%.\n\n## Logo\n- Ribbon symbol in orange #FF4B14 plus wordmark "Scalix" (Ink) + "AI" (64% Ink), Spline Sans Medium.\n- Clearspace: half the symbol height on every side. Never stretch, rotate, recolour, outline, add effects or fade it.\n\n## Layout\n- Six columns, 6% margin of the shortest side. Logo top left, headline along the bottom, flower in the open middle, supporting copy bottom right.\n\n## Imagery\n- One flower, close up, in a pale haze of dots that clears where Scalix looks. Flower tints: Ember for Google Ads, Aqua for LinkedIn Ads, Violet for MCP (image tints, not palette colours).\n- No screens, dashboards, circuitry or stock office photos.\n`,'Brand file']};
+ get lockup(){return LG?[lockSvg(),'Primary logo SVG']:[`<svg xmlns="http://www.w3.org/2000/svg" width="149" height="38" viewBox="0 0 149 38" fill="none"><path d="${SYM}" fill="#FF4B14"/><text x="43.4" y="28" font-family="Fustat, sans-serif" font-weight="700" font-size="30.4" letter-spacing="-.89" fill="#141110">Scalix<tspan fill-opacity=".64">AI</tspan></text></svg>`,'Primary logo SVG']},
+ get sym(){return[svgOf(BR()),'Symbol SVG']},get symw(){return[svgOf(C.Snow),'Snow symbol SVG']},
+ get css(){return[':root{\n'+COLS.map(c=>`  --scalix-${c.n.toLowerCase().replace(' ','-')}: ${c.h};`).join('\n')+'\n  --scalix-font: "Public Sans", system-ui, sans-serif;\n}','Colour tokens']},
+ get md(){return[`# Scalix AI brand\n\nScalix AI runs Google Ads, LinkedIn Ads and MCP for B2B teams, measured against pipeline.\n\n## Colour\n${COLS.map(c=>`- ${c.n} ${c.h}: ${c.use}`).join('\n')}\n- Snow or Mist is the ground, Night for type and dark slides. ${COLS[0].n} is the first thing seen but a small field. Mint is one accent per piece, never a large ground.\n\n## Type\n- Public Sans only. Regular 400 body, Medium 500 labels and buttons, SemiBold 600 headlines.\n- Sentence case everywhere. Headlines tight (-4% to -5% tracking). Two-tone headlines: second line at 50-60%.\n\n## Logo\n- ${LG?LG.n:"Ribbon"} symbol in ${COLS===COLS2?"Teal #0A7C78 (Mint #34E0D2 on dark)":"orange #FF4B14"} plus wordmark "Scalix" (Ink) + "AI" (${COLS===COLS2?"same colour as the symbol":"64% Ink"}), ${LG?LG.f:"Fustat Bold"}.\n- Clearspace: half the symbol height on every side. Never stretch, rotate, recolour, outline, add effects or fade it.\n\n## Layout\n- Six columns, 6% margin of the shortest side. Logo top left, headline along the bottom, flower in the open middle, supporting copy bottom right.\n\n## Imagery\n- One flower, close up, in a pale haze of dots that clears where Scalix looks. Flower tints: Ember for Google Ads, Aqua for LinkedIn Ads, Violet for MCP (image tints, not palette colours).\n- No screens, dashboards, circuitry or stock office photos.\n`,'Brand file']}};
 const RES=[
  ['lockup',`<svg viewBox="0 0 38 38"><use href="#sym"/></svg>`,'Primary logo','SVG · copy'],
  ['sym',`<svg viewBox="0 0 38 38"><use href="#sym"/></svg>`,'Symbol','SVG · copy'],
- ['symw',`<span style="width:100%;height:100%;display:grid;place-items:center;background:#141110;--symc:#FDFEF8"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></span>`,'Symbol, Snow','SVG · copy'],
- ['css',`<span style="width:100%;height:100%;background:conic-gradient(#B5340F 0 30%,#141110 0 50%,#3B3431 0 62%,#F7F4EA 0 80%,#DED8C6 0 92%,#FF6A3D 0)"></span>`,'Colour palette','6 colours · CSS'],
+ ['symw',`<span style="width:100%;height:100%;display:grid;place-items:center;background:var(--night,#141110);--symc:#FDFEF8"><svg viewBox="0 0 38 38"><use href="#sym"/></svg></span>`,'Symbol, Snow','SVG · copy'],
+ ['css',`<span style="width:100%;height:100%;background:conic-gradient(var(--p0) 0 30%,var(--p1) 0 50%,var(--p2) 0 62%,var(--p3) 0 80%,var(--p4) 0 92%,var(--p5) 0)"></span>`,'Colour palette','6 colours · CSS'],
  ['https://fonts.google.com/specimen/Public+Sans','<i class="ri-font-size" style="font-size:20px"></i>','Public Sans','Google Fonts'],
- ['https://fonts.google.com/specimen/Spline+Sans','<i class="ri-font-size" style="font-size:20px"></i>','Spline Sans · wordmark only','Google Fonts'],
+ ['https://fonts.google.com/specimen/Fustat','<i class="ri-font-size" style="font-size:20px"></i>','Fustat · wordmark only','Google Fonts'],
  ['md','<i class="ri-file-text-line" style="font-size:20px"></i>','Brand file for AI','Markdown · copy']];
 document.getElementById('rlist').innerHTML=RES.map(([k,ic,n,m])=>{const ext=k.startsWith('http');return`<li>${ext?`<a class="it" href="${k}">`:`<button class="it" data-copy="${k}">`}<span class="ic">${ic}</span><span class="nm">${n}</span><span class="mt">${m}</span><span class="ar"><i class="${ext?'ri-arrow-right-up-line':'ri-download-2-line'}"></i></span>${ext?'</a>':'</button>'}</li>`}).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const [t,l]=PAY[b.dataset.copy];copy(t,l)}});
@@ -838,7 +860,7 @@ document.getElementById('copySig').addEventListener('click',()=>copy(`<table cel
 
 
 /* Navigation */
-const PAGES=[...document.querySelectorAll('.page')].map(p=>({id:p.id.slice(2),title:p.dataset.title,el:p,subs:[...p.querySelectorAll('[data-sub]')].map(s=>({id:s.id,t:s.dataset.sub,el:s}))}));
+const PAGES=[...document.querySelectorAll('.page')].map(p=>({id:p.id.slice(2),title:p.dataset.title,el:p,subs:[...p.querySelectorAll('[data-sub]:not([hidden])')].map(s=>({id:s.id,t:s.dataset.sub,el:s}))}));
 const nav=document.getElementById('nav');
 nav.innerHTML=PAGES.map((p,i)=>`<li data-p="${p.id}"><a href="#${p.id}"><span>${String(i+1).padStart(2,'0')}</span>${p.title}</a>${p.subs.length?`<ul class="sub">${p.subs.map(s=>`<li><button data-to="${s.id}">${s.t}</button></li>`).join('')}</ul>`:''}</li>`).join('');
 PAGES.forEach((p,i)=>{const pg=p.el.querySelector('.pager');if(!pg)return;const a=PAGES[i-1],b=PAGES[i+1];const cell=(x,j,arr)=>`<a href="#${x.id}"><b><small>${String(j+1).padStart(2,'0')}</small>${x.title}</b><span aria-hidden="true">${arr}</span></a>`;pg.innerHTML=(a?cell(a,i-1,'<i class="ri-arrow-left-line"></i>'):'<span></span>')+(b?cell(b,i+1,'<i class="ri-arrow-right-line"></i>'):'<span></span>')});
@@ -866,12 +888,12 @@ addEventListener('hashchange',show);
 const rv=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');rv.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.rv').forEach(e=>{e.classList.add('pre');rv.observe(e)});
 /* Search */
-const IDX=PAGES.map(p=>({id:p.id,t:p.el.textContent.toLowerCase()}));
+const IDX=PAGES.map(p=>({id:p.id,t:(c=>{c.querySelectorAll('[hidden]').forEach(h=>h.remove());return c.textContent.toLowerCase()})(p.el.cloneNode(true))}));
 document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let n=0;nav.querySelectorAll(':scope>li').forEach(li=>{const hit=!q||IDX.find(x=>x.id===li.dataset.p).t.includes(q);li.classList.toggle('hide',!hit);if(hit)n++});document.getElementById('nohit').hidden=n>0});
 /* ---------- Bloom · Reveal shader (ported from the Figma effect) ---------- */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform vec4 ua,ub,uc,ud,ue,uf,utx;uniform float uhue;uniform sampler2D tex;
+uniform vec4 ua,ub,uc,ud,ue,uf,utx;uniform float uhue,ukd;uniform vec4 ug;uniform sampler2D tex;
 float h21(vec2 q){vec2 p=fract(q*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
 float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
@@ -910,13 +932,18 @@ void main(){
  vec2 vq=p*2.6+vec2(t*.035,-t*.028);vq+=vec2(vn(vq*1.7+t*.05),vn(vq*1.7+3.3-t*.04))*1.2;
  float vl=smoothstep(.35,.85,vn(vq))*(.6+.4*sin(t*.23+vn(p*1.2)*3.));
  hid=mix(hid,mix(bg,vec3(1.),.35),.4*vl*ud.y);
- vec3 col=mix(hid,sharp,sh);
+ if(ukd>.5){vec3 cM=mix(cF,sharp,.4);sharp=mix(mix(cM,bg,ud.w),mix(cM,bg,.34),dm);}
+ float on=mix(1.,smoothstep(.02,.12,max(length(cF-ug.xyz),length(cS-ug.xyz))),ug.w);
+ vec3 col=mix(hid,sharp,sh*on);
  float m=clamp(mix(smoothstep(.06,.62,sb.a),smoothstep(.12,.82,sz.a),sh),0.,1.);
  col+=smoothstep(.55,1.,sin((p.x*.55+p.y)*2.8-t*.32))*.04*(1.-col)*(1.-sh);
  col+=(h21(floor(px)+floor(t*12.)*vec2(.37,.71))-.5)*.022*ud.z;
  col=clamp(col,0.,1.);
  gl_FragColor=vec4(mix(bg,col,m),1.);}`;
 const HUES={ember:0,aqua:-180*Math.PI/180,violet:-262*Math.PI/180};
+/* Waves turns the flowers teal: same shader, colours rotated to the other side of the wheel */
+const TINT=-172*Math.PI/180,tinted=()=>document.documentElement.dataset.logo==='2';
+const turn=([r,g,b])=>{const y=.299*r+.587*g+.114*b,i=.596*r-.274*g-.322*b,q=.211*r-.523*g+.312*b,h=Math.atan2(q,i)+TINT,c=Math.hypot(i,q),I=c*Math.cos(h),Q=c*Math.sin(h);return[y+.956*I+.621*Q,y-.272*I-.647*Q,y-1.106*I+1.703*Q].map(v=>Math.min(1,Math.max(0,v)))};
 const PAPER=[0.992,1,0.949],INK=[0.078,0.067,0.063];
 const TW=1151,TH=668;
 const IMG=new Image();
@@ -925,19 +952,19 @@ function makeGL(cv,keep,img=IMG,tw=TW,th=TH){const gl=cv.getContext('webgl',{pre
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- const U={};['ua','ub','uc','ud','ue','uf','utx','uhue'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ const U={};['ua','ub','uc','ud','ue','uf','utx','uhue','ug','ukd'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- return {draw(o){const W=cv.width,H=cv.height;gl.viewport(0,0,W,H);
+ return {draw(o){if(o.live&&tinted())o={...o,hue:TINT,paper:turn(o.paper||PAPER),ground:o.ground&&turn(o.ground)};const W=cv.width,H=cv.height;gl.viewport(0,0,W,H);
   const A=W/H,T=tw/th;let sx=1,sy=1;if(A>T)sy=T/A;else sx=A/T;const z=o.z||1;sx*=z;sy*=z;
   const cx=Math.min(Math.max(o.fx??.5,sx/2),1-sx/2),cy=Math.min(Math.max(o.fy??.5,sy/2),1-sy/2);
   gl.uniform4f(U.utx,sx,sy,sx>=1?.5:cx,sy>=1?.5:cy);
   gl.uniform4f(U.ua,W,H,o.t,o.dots);gl.uniform4f(U.ub,o.lx,o.ly,o.tx,o.ty);
   const bg=o.paper||PAPER;gl.uniform4f(U.uc,bg[0],bg[1],bg[2],o.flow??1);
   gl.uniform4f(U.ud,o.light??1,o.veil??1,o.grain??1,o.haze??.53);gl.uniform4f(U.ue,.30,o.amt,.7,.01);gl.uniform4f(U.uf,.64,.53,o.boost||0,o.key||0);
-  gl.uniform1f(U.uhue,o.hue||0);gl.drawArrays(gl.TRIANGLES,0,6)}}}
+  gl.uniform1f(U.uhue,o.hue||0);const G=o.ground;gl.uniform4f(U.ug,G?G[0]:0,G?G[1]:0,G?G[2]:0,G?1:0);gl.uniform1f(U.ukd,o.keepDots?1:0);gl.drawArrays(gl.TRIANGLES,0,6)}}}
 
 function startHero(){
  const cv=document.getElementById('bloom'),cover=document.getElementById('cover');
@@ -954,7 +981,7 @@ function startHero(){
   const k1=1-Math.exp(-dt*11*1.75),k2=1-Math.exp(-dt*3.2*1.75);const px=L.x,py=L.y;
   L.x+=(tx-L.x)*k1;L.y+=(ty-L.y)*k1;L.tx+=(L.x-L.tx)*k2;L.ty+=(L.y-L.ty)*k2;
   L.a+=(want-L.a)*(1-Math.exp(-dt*(want>L.a?6:3)));const vel=dt>0?Math.hypot(L.x-px,L.y-py)/dt:0;L.v+=(Math.min(vel,2)-L.v)*(1-Math.exp(-dt*5));
-  if(cv.width)R.draw({t,dots:(cv._css||1000)/7.4,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),fx:.5,fy:.5});
+  if(cv.width)R.draw({t,dots:(cv._css||1000)/7.4,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),fx:.5,fy:.5,ground:PAPER,live:1});
   if(run)raf=requestAnimationFrame(frame)};
  raf=requestAnimationFrame(frame);
  window.__bloomActive=on=>{if(on&&!run){run=true;last=performance.now();size();raf=requestAnimationFrame(frame)}else if(!on){run=false;cancelAnimationFrame(raf)}};
@@ -973,7 +1000,9 @@ function renderStills(){
 function startBanner(band,img){
  const cv=band.querySelector('canvas');
  const R=makeGL(cv,false,img,1304,462);if(!R)return;band.querySelector('.fb').style.display='none';
- const L={x:.5,y:.5,tx:.5,ty:.5,a:.55,v:0};let mouse=null,last=performance.now(),t0=last,run=false,raf=0,vis=false;
+
+ const GROUND=[.976,.976,.976],dots=band.dataset.banner==='applications',rest=dots?0:.55;
+ const L={x:.5,y:.5,tx:.5,ty:.5,a:rest,v:0};let mouse=null,last=performance.now(),t0=last,run=false,raf=0,vis=false;
  const size=()=>{const r=band.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cv._css=r.width};
  new ResizeObserver(size).observe(band);size();
  band.addEventListener('pointermove',e=>{const r=band.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]});
@@ -981,11 +1010,11 @@ function startBanner(band,img){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const frame=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;const t=reduce?4:(now-t0)/1000*.95;
   const ix=.5+Math.sin(t*.21)*.06+Math.sin(t*.083+1.7)*.04,iy=.5+Math.cos(t*.17)*.05+Math.sin(t*.061+.4)*.03;
-  const tx=mouse?mouse[0]:ix,ty=mouse?mouse[1]:iy,want=mouse?1:.55;
+  const tx=mouse?mouse[0]:ix,ty=mouse?mouse[1]:iy,want=mouse?1:rest;
   const k1=1-Math.exp(-dt*11*1.75),k2=1-Math.exp(-dt*3.2*1.75);const px=L.x,py=L.y;
   L.x+=(tx-L.x)*k1;L.y+=(ty-L.y)*k1;L.tx+=(L.x-L.tx)*k2;L.ty+=(L.y-L.ty)*k2;
   L.a+=(want-L.a)*(1-Math.exp(-dt*(want>L.a?6:3)));const vel=dt>0?Math.hypot(L.x-px,L.y-py)/dt:0;L.v+=(Math.min(vel,2)-L.v)*(1-Math.exp(-dt*5));
-  if(cv.width)R.draw({t,dots:(cv._css||1304)*150/1304,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),flow:2.55,light:1.3,veil:0,grain:0,haze:0});
+  if(cv.width)R.draw({t,dots:(cv._css||1304)*150/1304,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),flow:2.55,light:1.3,veil:0,grain:0,haze:0,ground:GROUND,keepDots:dots,live:1});
   if(run)raf=requestAnimationFrame(frame)};
  const set=()=>{const on=vis&&!document.hidden;if(on&&!run){run=true;last=performance.now();size();raf=requestAnimationFrame(frame)}else if(!on&&run){run=false;cancelAnimationFrame(raf)}};
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;set()}).observe(band);
@@ -1005,7 +1034,7 @@ function startLayout(card,img){
   const k1=1-Math.exp(-dt*11*1.75),k2=1-Math.exp(-dt*3.2*1.75),px=L.x,py=L.y;
   L.x+=(tx-L.x)*k1;L.y+=(ty-L.y)*k1;L.tx+=(L.x-L.tx)*k2;L.ty+=(L.y-L.ty)*k2;
   L.a+=(want-L.a)*(1-Math.exp(-dt*(want>L.a?6:3)));const vel=dt>0?Math.hypot(L.x-px,L.y-py)/dt:0;L.v+=(Math.min(vel,2)-L.v)*(1-Math.exp(-dt*5));
-  if(cv.width)R.draw({t,dots:101,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),flow:2.55,light:1.3,veil:0,grain:0,haze:0});
+  if(cv.width)R.draw({t,dots:101,lx:L.x,ly:L.y,tx:L.tx,ty:L.ty,amt:L.a,boost:Math.min(.35,L.v*.25),flow:2.55,light:1.3,veil:0,grain:0,haze:0,live:1});
   if(run)raf=requestAnimationFrame(frame)};
  const set=()=>{const on=vis&&!document.hidden;if(on&&!run){run=true;last=performance.now();raf=requestAnimationFrame(frame)}else if(!on&&run){run=false;cancelAnimationFrame(raf)}};
  new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;set()}).observe(card);
